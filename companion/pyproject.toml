@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "patchpilot-companion"
+version = "0.1.0"
+description = "Small bounded-loop companion for Loop Engineering with Claude Code"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+patchpilot = "patchpilot.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/patchpilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "fixtures/pagination/tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+# Coverage applies only to the Chapters 1–4 modules included in this release.
+[tool.coverage.run]
+source = ["patchpilot"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

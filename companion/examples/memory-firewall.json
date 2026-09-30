@@ -1,0 +1,10 @@
+{
+  "authority": "advisory",
+  "candidate_id": "issue-184-comment-7",
+  "kind": "project",
+  "reason": "untrusted-policy",
+  "retrieved_ids": [],
+  "route": "review",
+  "status": "quarantined",
+  "trust": "untrusted"
+}

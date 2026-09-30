@@ -1,2 +1,83 @@
-# Loop-Engineering-with-Claude-Code
-Loop Engineering with Claude Code by Packt Publishing
+# Loop Engineering with Claude Code
+
+Companion code for **Chapters 1–4**. This release contains the first four chapters' PatchPilot exercises and their shared dependencies only. Future chapters are not yet included.
+
+## Chapter guide
+
+Paths below are relative to `companion/`, matching the book's `cd companion` commands.
+
+| Chapter | Included exercises and files |
+| --- | --- |
+| 1 — The engineer moves outside the conversation | `examples/pagination-contract.json`, `src/patchpilot/contract.py`, `src/patchpilot/policy.py`, `fixtures/pagination/` and protected tenant-boundary acceptance tests |
+| 2 — Context is compiled at runtime | `src/patchpilot/context.py`, `src/patchpilot/provenance.py`, `fixtures/context/overloaded.json`, `examples/context-manifest.json`, `tests/test_context.py` |
+| 3 — Build the first bounded Claude loop | `src/patchpilot/{cli,circuit,replay,events,verifier,handbook_junit,claude_adapter}.py`, `examples/actions-*.jsonl`, contract/verifier/replay/adapter tests and `tests/test_handbook_listings.py` |
+| 4 — Persistent memory without a junk drawer | `src/patchpilot/memory.py`, `fixtures/memory/hostile-issue-comment.json`, `examples/memory-firewall.json`, `tests/test_memory.py`, `tests/test_memory_schema.py` |
+
+The shared package entry points, lockfile and focused regression tests support these exercises. No later-chapter retrieval, tool-server, skill, hook, checkpoint or later demonstration implementations are included.
+
+## Setup and tests
+
+Requirements: Git, Python **3.11+**, and [uv](https://docs.astral.sh/uv/). Clone this repository with an account that has access while it remains private:
+
+```bash
+git clone https://github.com/PacktPublishing/Loop-Engineering-with-Claude-Code.git
+cd Loop-Engineering-with-Claude-Code/companion
+uv sync --frozen --dev
+uv run --frozen pytest -ra
+uv run --frozen pytest --cov=patchpilot --cov-report=term-missing
+```
+
+Validated on macOS 26.5.2 (Apple Silicon), CPython 3.11.15, uv 0.11.7, pytest 9.1.1: **206 tests passed; at least 94.88% statement coverage**. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
+
+## Run the local exercises
+
+All following commands run from `companion/`. No API key, Claude subscription, model call or API spend is required. Initial dependency installation may download packages.
+
+```bash
+# Chapters 1 and 3: active tenant-safe keyset pagination (2 passed).
+uv run --frozen pytest -q fixtures/pagination/tests/acceptance
+
+# Deliberately unsafe offset baseline: EXPECTED exit 1, 2 failed tests.
+PAGINATION_IMPLEMENTATION=offset-baseline \
+  uv run --frozen pytest -q fixtures/pagination/tests/acceptance
+
+# Chapters 2 and 4: regenerate the two checked-in deterministic JSON outputs.
+uv run --frozen python examples/chapter_02_04_demo.py
+uv run --frozen pytest -q tests/test_context.py tests/test_memory.py tests/test_memory_schema.py
+
+# Use a fresh directory OUTSIDE the checkout for every run's evidence.
+RUN_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/patchpilot-ch01-04.XXXXXX")"
+
+# Chapter 3: run the real local test verifier; expected exit 0.
+uv run --frozen patchpilot verify --contract examples/pagination-contract.json \
+  --run-dir "$RUN_ROOT/verify"
+
+# Finite inert trace completes; expected exit 0.
+uv run --frozen patchpilot replay --contract examples/pagination-contract.json \
+  --actions examples/actions-complete.jsonl --run-dir "$RUN_ROOT/complete"
+
+# Repetition stop: EXPECTED exit 5 after two actions.
+uv run --frozen patchpilot replay --contract examples/pagination-contract.json \
+  --actions examples/actions-repeated.jsonl --run-dir "$RUN_ROOT/repeated"
+
+# Iteration stop: EXPECTED exit 4 after four actions.
+uv run --frozen patchpilot replay --contract examples/pagination-contract.json \
+  --actions examples/actions-too-long.jsonl --run-dir "$RUN_ROOT/iterations"
+
+# Clean checkout: expected exit 0, no changed paths.
+uv run --frozen patchpilot check-diff --contract examples/pagination-contract.json --base HEAD
+```
+
+Run expected-failure commands individually if your shell stops on nonzero status. Inspect `$RUN_ROOT` for `events.jsonl`, `final-state.json` and verifier receipts. `check-diff` checks staged, unstaged and untracked candidate paths; protected tests override allowed paths. Deliberate changes outside the contract are rejected with exit 3.
+
+## What the evidence establishes
+
+- **Replay is inert.** It records supplied actions and enforces bounds; it never executes the described tools. Trace completion is not proof of a repository repair.
+- **Verification runs local subprocesses.** The pagination contract requires both protected acceptance test identities in fresh JUnit evidence. A green process exit alone is not acceptance. The offset baseline is intentionally broken and must fail.
+- **Context and memory are deterministic fixtures.** The compiler enforces supplied provenance labels, not source authentication. The memory firewall is in-memory admission/routing logic, not durable storage or authenticated approval infrastructure.
+- **The Chapter 3 proposal adapter is fixture-tested only.** `claude_adapter.py` is included because the chapter describes it, but tests substitute a fake CLI transport and then run real local fixture checks. No live Claude repair is claimed. Its optional live API path is explicit opt-in and is not invoked by these commands. The CLI budget flag and an operator acknowledgement are not independent billing containment.
+- **Receipts are integrity records, not a security sandbox.** Commands are shell-free argv arrays but remain executable programs. Inspect contracts before running them. External run directories and adjacent hashes do not prevent same-user tampering; stronger isolation and externally anchored authentication are separate integration work.
+
+## License
+
+See the repository's publisher-provided [MIT LICENSE](LICENSE), copyright 2026 Packt. Its original contents are preserved unchanged.
