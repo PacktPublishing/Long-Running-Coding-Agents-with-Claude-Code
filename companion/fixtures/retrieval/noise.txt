@@ -1,0 +1,2 @@
+Synthetic unrelated fixture.
+The documentation site footer uses a grey border.

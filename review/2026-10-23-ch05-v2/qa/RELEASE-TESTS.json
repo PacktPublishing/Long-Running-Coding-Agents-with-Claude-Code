@@ -1,0 +1,82 @@
+[
+  {
+    "name": "release-full",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v2/release-full.xml"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "release-coverage",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "--cov=patchpilot",
+      "--cov-report=term-missing",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "release-demo",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "examples/chapter_05_demo.py",
+      "--output",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v2/release-demo"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "release-ready",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v1/build_context.py",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v2/release-ready",
+      "1000"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "release-blocked",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v1/build_context.py",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v2/release-blocked",
+      "1"
+    ],
+    "exit": 2
+  },
+  {
+    "name": "release-noedge",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v1/build_context_noedge.py",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter05-review-v2/release-noedge",
+      "1000"
+    ],
+    "exit": 2
+  }
+]

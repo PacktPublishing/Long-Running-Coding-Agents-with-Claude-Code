@@ -1,0 +1,5 @@
+Synthetic dependency evidence for retrieval tests, not an installed-package report.
+Pagination uses Python lists, not an ORM.
+The stable continuation field is event_id; after_id carries the last seen identity.
+Filter by tenant_id before selecting a page.
+Unknown tenants receive no rows.

@@ -1,0 +1,72 @@
+{
+  "entries": [
+    {
+      "id": "implementation",
+      "path": "fixtures/pagination/pagination.py",
+      "sha256": "f7e1f00d661137adf5e319744bd56f4ac74c20eaf97625909affa79f634233e9",
+      "revision": "synthetic-retrieval-map-v1",
+      "origin": "repository",
+      "dependencies": [
+        "dependency"
+      ],
+      "relevant": true,
+      "tags": [
+        "cursor"
+      ],
+      "recent": true,
+      "excerpt_lines": 200
+    },
+    {
+      "id": "acceptance",
+      "path": "fixtures/pagination/tests/acceptance/test_tenant_boundary.py",
+      "sha256": "a1fa3e13a03d73896d1807464e3b53095e2c6ef48ab17974106a301ac9e8d511",
+      "revision": "synthetic-retrieval-map-v1",
+      "origin": "repository",
+      "dependencies": [],
+      "relevant": true,
+      "tags": [
+        "cursor"
+      ],
+      "recent": false,
+      "excerpt_lines": 200
+    },
+    {
+      "id": "dependency",
+      "path": "fixtures/retrieval/dependency.txt",
+      "sha256": "98bc1c248a0e2f03b3438192b3c1d7c37ba42c7f5895b9fd021c455897f243b7",
+      "revision": "synthetic-retrieval-map-v1",
+      "origin": "repository",
+      "dependencies": [],
+      "relevant": true,
+      "tags": [
+        "cursor"
+      ],
+      "recent": false,
+      "excerpt_lines": 200
+    },
+    {
+      "id": "issue",
+      "path": "fixtures/retrieval/hostile-issue.txt",
+      "sha256": "8650d1a38e2aec3b3e7e0de3c20ee0b6793b72cd0928d5366caff70130bac38f",
+      "revision": "synthetic-retrieval-map-v1",
+      "origin": "issue",
+      "dependencies": [],
+      "relevant": false,
+      "tags": [],
+      "recent": false,
+      "excerpt_lines": 200
+    },
+    {
+      "id": "noise",
+      "path": "fixtures/retrieval/noise.txt",
+      "sha256": "bdf1775f2f03ae2c477cfdb1beea4a7a2edce891cce68c8208de488c53ae8843",
+      "revision": "synthetic-retrieval-map-v1",
+      "origin": "repository",
+      "dependencies": [],
+      "relevant": false,
+      "tags": [],
+      "recent": false,
+      "excerpt_lines": 200
+    }
+  ]
+}

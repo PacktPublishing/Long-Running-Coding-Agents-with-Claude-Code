@@ -1,6 +1,6 @@
 # Loop Engineering with Claude Code
 
-Companion code for **Chapters 1–4**. This release contains the first four chapters' PatchPilot exercises and their shared dependencies only. Future chapters are not yet included.
+Companion code for **Chapters 1–5**. This release contains those chapters' PatchPilot exercises and shared dependencies. Chapters 6–17 are not yet included.
 
 ## Chapter guide
 
@@ -12,8 +12,9 @@ Paths below are relative to `companion/`, matching the book's `cd companion` com
 | 2 — Context is compiled at runtime | `src/patchpilot/context.py`, `src/patchpilot/provenance.py`, `fixtures/context/overloaded.json`, `examples/context-manifest.json`, `tests/test_context.py` |
 | 3 — Build the first bounded Claude loop | `src/patchpilot/{cli,circuit,replay,events,verifier,handbook_junit,claude_adapter}.py`, `examples/actions-*.jsonl`, contract/verifier/replay/adapter tests and `tests/test_handbook_listings.py` |
 | 4 — Persistent memory without a junk drawer | `src/patchpilot/memory.py`, `fixtures/memory/hostile-issue-comment.json`, `examples/memory-firewall.json`, `tests/test_memory.py`, `tests/test_memory_schema.py` |
+| 5 — Retrieve the smallest useful context | `src/patchpilot/retrieval.py`, `fixtures/retrieval/`, `examples/chapter_05_demo.py`, `tests/test_retrieval.py`, `tests/test_retrieval_review.py` |
 
-The shared package entry points, lockfile and focused regression tests support these exercises. No later-chapter retrieval, tool-server, skill, hook, checkpoint or later demonstration implementations are included.
+The shared package entry points, lockfile and focused regression tests support these exercises. Chapter 6–17 tool-server, skill, hook and checkpoint implementations are not included.
 
 ## Setup and tests
 
@@ -27,7 +28,7 @@ uv run --frozen pytest -ra
 uv run --frozen pytest --cov=patchpilot --cov-report=term-missing
 ```
 
-October 23 review revision: validated on macOS, CPython 3.12.13: **234 tests passed; 95.37% statement coverage**. See [review acceptance evidence](review/2026-10-23-v1/README.md). The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
+Chapter 5 review revision: validated on macOS, CPython 3.12.13: **265 tests passed; 95.58% statement coverage**. See [Chapter 5 acceptance evidence](review/2026-10-23-ch05-v2/README.md). The earlier [Chapters 1–4 receipt](review/2026-10-23-v1/README.md) remains unchanged. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
 
 ## Run the local exercises
 
@@ -47,6 +48,10 @@ uv run --frozen pytest -q tests/test_context.py tests/test_memory.py tests/test_
 
 # Use a fresh directory OUTSIDE the checkout for every run's evidence.
 RUN_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/patchpilot-ch01-04.XXXXXX")"
+
+# Chapter 5: bounded retrieval, no model call; expected ready and 318 whitespace units.
+uv run --frozen python examples/chapter_05_demo.py --output "$RUN_ROOT/retrieval"
+uv run --frozen pytest -q tests/test_retrieval.py tests/test_retrieval_review.py
 
 # Chapter 3: run the real local test verifier; expected exit 0.
 uv run --frozen patchpilot verify --contract examples/pagination-contract.json \
