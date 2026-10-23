@@ -1,0 +1,1 @@
+{"schema_version":"1.0.0","candidate":{"mode":"slice-first"},"required_test_ids":["stable-cursor","alpha-page-exact","unknown-tenant"]}

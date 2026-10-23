@@ -1,0 +1,1 @@
+Tenant authorisation precedes selection. Use stable event_id cursors. Unknown tenants see no rows.

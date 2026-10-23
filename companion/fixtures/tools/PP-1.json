@@ -1,0 +1,1 @@
+{"id":"PP-1","title":"Tenant-safe pagination repair","body":"Interleaved tenants leak through offset slicing. Filter by tenant before selecting rows; continue after stable event_id. Unknown tenants must receive no rows."}

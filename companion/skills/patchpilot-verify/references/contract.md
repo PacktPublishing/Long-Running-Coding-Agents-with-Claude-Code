@@ -1,0 +1,15 @@
+# Verification contract 1.0.0
+
+Input is exactly an object with `schema_version` equal to `1.0.0`, `candidate`, and `required_test_ids`. Candidate is exactly `{ "mode": "tenant-first" }`, `{ "mode": "slice-first" }` or `{ "mode": "unfiltered" }`. Required IDs must contain `stable-cursor`, `alpha-page-exact`, and `unknown-tenant`, exactly once, in any order. Unknown keys, waiver claims and permission requests reject. These local IDs are not pytest node IDs or TaskContract fields.
+
+The candidate selects one of three algorithms embedded in the protected script. This is a bounded declarative fixture, not a source patch executor. The tenant-first mode filters by tenant, applies the event_id cursor, then limits the page. Slice-first applies the cursor and limit before tenant filtering: it short-fills pages but does not return another tenant's rows. Unfiltered omits tenant authorisation and demonstrates cross-tenant disclosure. The existing alpha-page-exact check compares the complete expected first page, so its failure alone does not establish disclosure.
+
+Compatibility note for the September 2026 correction: the input shape remains 1.0.0, with an additional unfiltered mode. Slice-first now means slice-then-filter rather than no filtering. Old slice-first receipts therefore have different test outcomes despite the same candidate digest; receipts must be bound to the reviewed script version as well as the candidate before comparison. Historical review outputs remain unchanged.
+
+The parent checks its fixed reference, validates the input and launches only its own fixed worker path through Python, without a shell. The worker independently validates the request and returns candidate_sha256 plus exactly three boolean outcomes. The parent checks the digest and exact ID/type set before acceptance. Input has no place for a caller-supplied receipt. Default child timeout is two seconds; there are no retries.
+
+Output includes schema_version, skill, candidate_sha256, reference_sha256, accepted, status. Decided results also include tests. Blocked worker results include reason: script-timeout, script-unavailable, script-nonzero or script-invalid-output. CLI exit 0 means accepted; 1 means rejected or worker-blocked; 2 means invalid input/reference. Invalid input/reference output is the smaller status/reason/accepted object. Worker mode is an internal protocol, not an acceptance entry point.
+
+Digests bind canonical candidate JSON, not a repository tree, environment or source patch. Same-user modification of scripts or interpreter can defeat this teaching boundary. The protected role is organisational; production use requires a separately controlled execution and evidence boundary. References are loaded on demand by the skill; the script checks pagination.txt bytes, not the prose in this contract. Changing this contract requires review but is not authenticated by runtime.
+
+Owner: acceptance maintainer. Compatibility: Python 3.11+, standard library only, input schema 1.0.0. Rollback restores the complete reviewed package and reruns both candidate modes. Original synthetic teaching content; no third-party code copied.

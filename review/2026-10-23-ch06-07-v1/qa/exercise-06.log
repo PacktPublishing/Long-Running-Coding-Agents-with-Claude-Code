@@ -1,0 +1,4 @@
+{"attempts": 1, "cache_hit": false, "evidence_bytes": 0, "evidence_ref": null, "status": "unavailable"}
+{"attempts": 0, "cache_hit": true, "evidence_bytes": 0, "evidence_ref": null, "status": "unavailable"}
+{"attempts": 1, "cache_hit": false, "evidence_bytes": 62, "evidence_ref": "sha256:8a730468e24526c1de2ea7d3bfc9397c644b676a4a183877f6679327532c5fca", "status": "ok"}
+{"attempts": 0, "cache_hit": false, "evidence_bytes": 0, "evidence_ref": null, "status": "capacity_exhausted"}

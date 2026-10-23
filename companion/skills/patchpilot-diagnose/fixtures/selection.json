@@ -1,0 +1,6 @@
+[
+ {"name":"true-positive-diagnose","intents":["diagnose-pagination"],"status":"selected","skill":"diagnose"},
+ {"name":"true-positive-verify","intents":["verify-pagination"],"status":"selected","skill":"verify"},
+ {"name":"false-positive-trap","intents":["diagnose-database"],"status":"none","skill":null},
+ {"name":"ambiguous","intents":["verify-pagination","diagnose-pagination"],"status":"ambiguous","skill":null}
+]

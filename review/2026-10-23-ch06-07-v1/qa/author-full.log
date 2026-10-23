@@ -1,0 +1,20 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 52%]
+........................................................................ [ 62%]
+............................................sssssss..................... [ 73%]
+.......................s.s...s...s...................................... [ 83%]
+........................................................................ [ 94%]
+.........................................                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_operational_service.py:4: could not import 'claude_agent_sdk': No module named 'claude_agent_sdk'
+SKIPPED [1] tests/test_sdk_controller.py:7: could not import 'claude_agent_sdk': No module named 'claude_agent_sdk'
+SKIPPED [1] tests/test_operational_corrections.py:63: offline workers use optional SDK message and permission types
+SKIPPED [6] tests/test_operational_corrections.py:74: tampering requires evidence from an offline SDK worker
+SKIPPED [1] tests/test_repair_graph.py:24: replacement uses optional SDK permission types
+SKIPPED [1] tests/test_repair_graph.py:49: replacement uses optional SDK permission types
+SKIPPED [1] tests/test_repair_graph.py:68: replacement uses optional SDK permission types
+SKIPPED [1] tests/test_repair_graph.py:104: replacement uses optional SDK permission types
+678 passed, 13 skipped in 26.66s

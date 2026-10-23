@@ -1,0 +1,82 @@
+FF...F.                                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_non_string_operation_is_denied_before_source_access[operation0] _____
+
+operation = []
+
+    @pytest.mark.parametrize("operation", [[], {}, None, 1, True, ["read_issue"]])
+    def test_non_string_operation_is_denied_before_source_access(operation):
+        class NeverRead:
+            def read(self, issue_id, timeout):
+                pytest.fail("invalid dispatch reached source")
+>       result = DiscoveryAdapter(NeverRead()).call(
+            operation, {"issue_id": "PP-1"}, idempotency_key="review"
+        )
+
+tests/test_ch06_07_review.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <patchpilot.issue_adapter.DiscoveryAdapter object at 0x105711d00>
+operation = [], arguments = {'issue_id': 'PP-1'}, idempotency_key = 'review'
+
+    def call(self, operation: str, arguments: dict, *, idempotency_key: str) -> Result:
+>       if operation not in self.capabilities or operation != "read_issue":
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+src/patchpilot/issue_adapter.py:184: TypeError
+_____ test_non_string_operation_is_denied_before_source_access[operation1] _____
+
+operation = {}
+
+    @pytest.mark.parametrize("operation", [[], {}, None, 1, True, ["read_issue"]])
+    def test_non_string_operation_is_denied_before_source_access(operation):
+        class NeverRead:
+            def read(self, issue_id, timeout):
+                pytest.fail("invalid dispatch reached source")
+>       result = DiscoveryAdapter(NeverRead()).call(
+            operation, {"issue_id": "PP-1"}, idempotency_key="review"
+        )
+
+tests/test_ch06_07_review.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <patchpilot.issue_adapter.DiscoveryAdapter object at 0x10aaac1d0>
+operation = {}, arguments = {'issue_id': 'PP-1'}, idempotency_key = 'review'
+
+    def call(self, operation: str, arguments: dict, *, idempotency_key: str) -> Result:
+>       if operation not in self.capabilities or operation != "read_issue":
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'dict'
+
+src/patchpilot/issue_adapter.py:184: TypeError
+_____ test_non_string_operation_is_denied_before_source_access[operation5] _____
+
+operation = ['read_issue']
+
+    @pytest.mark.parametrize("operation", [[], {}, None, 1, True, ["read_issue"]])
+    def test_non_string_operation_is_denied_before_source_access(operation):
+        class NeverRead:
+            def read(self, issue_id, timeout):
+                pytest.fail("invalid dispatch reached source")
+>       result = DiscoveryAdapter(NeverRead()).call(
+            operation, {"issue_id": "PP-1"}, idempotency_key="review"
+        )
+
+tests/test_ch06_07_review.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <patchpilot.issue_adapter.DiscoveryAdapter object at 0x10aaa8140>
+operation = ['read_issue'], arguments = {'issue_id': 'PP-1'}
+idempotency_key = 'review'
+
+    def call(self, operation: str, arguments: dict, *, idempotency_key: str) -> Result:
+>       if operation not in self.capabilities or operation != "read_issue":
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+src/patchpilot/issue_adapter.py:184: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_ch06_07_review.py::test_non_string_operation_is_denied_before_source_access[operation0]
+FAILED tests/test_ch06_07_review.py::test_non_string_operation_is_denied_before_source_access[operation1]
+FAILED tests/test_ch06_07_review.py::test_non_string_operation_is_denied_before_source_access[operation5]
