@@ -1,0 +1,77 @@
+[
+  {
+    "name": "release-full",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/release-full.xml"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/integrated-final-20261023-v1/code-repo/companion",
+    "exit": 0
+  },
+  {
+    "name": "release-coverage",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "--cov=patchpilot",
+      "--cov-report=term-missing",
+      "--cov-report=json:/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/coverage.json",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/integrated-final-20261023-v1/code-repo/companion",
+    "exit": 0
+  },
+  {
+    "name": "exercise-12-1",
+    "argv": [
+      "bash",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/exercise-12-1.sh"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/integrated-final-20261023-v1/code-repo/companion",
+    "exit": 0
+  },
+  {
+    "name": "exercise-13-0",
+    "argv": [
+      "bash",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/exercise-13-0.sh"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/integrated-final-20261023-v1/code-repo/companion",
+    "exit": 0
+  },
+  {
+    "name": "exercise-13-2",
+    "argv": [
+      "bash",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/exercise-13-2.sh"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/integrated-final-20261023-v1/code-repo/companion",
+    "exit": 0
+  },
+  {
+    "name": "reader-ch13",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-o",
+      "addopts=",
+      "-p",
+      "no:cacheprovider",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/reader-ch13/tests/test_reader_handoff.py",
+      "-q"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/reader-ch13",
+    "exit": 0
+  }
+]

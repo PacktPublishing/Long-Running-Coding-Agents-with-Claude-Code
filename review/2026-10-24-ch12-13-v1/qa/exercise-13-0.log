@@ -1,0 +1,31 @@
+{
+  "positive": {
+    "status": "accepted",
+    "worktrees_observed": 4,
+    "protected_tests": [
+      "alpha-page-exact",
+      "stable-cursor",
+      "unknown-tenant"
+    ],
+    "post_merge_revalidated": true,
+    "worker_kind": "deterministic offline functions",
+    "base": "281b2f7d344ae9ee1b1ac29390cce10d08e62f66",
+    "candidate": "e60f42bd950f9e16e27131578f29880cfaaafaac",
+    "tree": "9439d9e961cde1c643ee8b617d101cc16464b7c5"
+  },
+  "rejected": [
+    "scope",
+    "symlink",
+    "dirty",
+    "stale",
+    "mismatch",
+    "tree",
+    "report",
+    "report-digest",
+    "post-merge",
+    "owner-moved",
+    "post-merge-committed"
+  ]
+}
+............................                                             [100%]
+28 passed in 12.65s

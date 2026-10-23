@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="1.288" timestamp="2026-10-24T00:11:15.471337+01:00" hostname="Thomass-Mac-mini.local"><testcase classname="tests.test_ch12_13_review" name="test_settled_attempt_identity_cannot_be_reused" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">def test_settled_attempt_identity_cannot_be_reused():
+        budget = recovery.Budget(20, 5)
+        budget.reserve('attempt', 4)
+        budget.settle('attempt', 3)
+        before = (budget.calls, budget.observed, dict(budget.held))
+&gt;       with pytest.raises(ValueError, match='unique nonempty attempt identity'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch12_13_review.py:19: Failed</failure></testcase><testcase classname="tests.test_ch12_13_review" name="test_denied_reservation_does_not_consume_identity" time="0.000" /><testcase classname="tests.test_ch12_13_review" name="test_post_merge_passing_content_cannot_replace_revision[empty-commit]" time="0.843"><failure message="Failed: DID NOT RAISE RuntimeError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10aff5250&gt;
+mutation = 'empty-commit'
+
+    @pytest.mark.parametrize('mutation', ['empty-commit', 'readme-change'])
+    def test_post_merge_passing_content_cannot_replace_revision(monkeypatch, mutation):
+        original = handoff.verify
+    
+        def substituted_checkout(root):
+            if root.name == 'integrated-verifier':
+                if mutation == 'readme-change':
+                    (root / 'README').write_text('unapproved but behaviorally irrelevant\n')
+                    handoff.git(root, 'add', 'README')
+                handoff.git(root, 'commit', '--allow-empty', '-m', 'substituted verification revision')
+            return original(root)
+    
+        monkeypatch.setattr(handoff, 'verify', substituted_checkout)
+&gt;       with pytest.raises(RuntimeError, match='integrated (commit|tree) mismatch'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RuntimeError
+
+revision/companion/tests/test_ch12_13_review.py:51: Failed</failure></testcase><testcase classname="tests.test_ch12_13_review" name="test_post_merge_passing_content_cannot_replace_revision[readme-change]" time="0.408"><failure message="Failed: DID NOT RAISE RuntimeError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10affede0&gt;
+mutation = 'readme-change'
+
+    @pytest.mark.parametrize('mutation', ['empty-commit', 'readme-change'])
+    def test_post_merge_passing_content_cannot_replace_revision(monkeypatch, mutation):
+        original = handoff.verify
+    
+        def substituted_checkout(root):
+            if root.name == 'integrated-verifier':
+                if mutation == 'readme-change':
+                    (root / 'README').write_text('unapproved but behaviorally irrelevant\n')
+                    handoff.git(root, 'add', 'README')
+                handoff.git(root, 'commit', '--allow-empty', '-m', 'substituted verification revision')
+            return original(root)
+    
+        monkeypatch.setattr(handoff, 'verify', substituted_checkout)
+&gt;       with pytest.raises(RuntimeError, match='integrated (commit|tree) mismatch'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RuntimeError
+
+revision/companion/tests/test_ch12_13_review.py:51: Failed</failure></testcase></testsuite></testsuites>

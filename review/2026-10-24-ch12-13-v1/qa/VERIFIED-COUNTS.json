@@ -1,0 +1,54 @@
+{
+  "regression-before": {
+    "tests": 4,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 1
+  },
+  "regression-after": {
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 49
+  },
+  "regression-optimized": {
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 49
+  },
+  "author-full": {
+    "tests": 710,
+    "failures": 20,
+    "errors": 0,
+    "skipped": 13,
+    "passed": 677
+  },
+  "author-full-correct-cwd": {
+    "tests": 710,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 13,
+    "passed": 697
+  },
+  "release-full": {
+    "tests": 613,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 613
+  },
+  "coverage": {
+    "covered_lines": 1630,
+    "num_statements": 1750,
+    "percent_covered": 93.14285714285714,
+    "percent_covered_display": "93",
+    "missing_lines": 120,
+    "excluded_lines": 3,
+    "percent_statements_covered": 93.14285714285714,
+    "percent_statements_covered_display": "93"
+  }
+}

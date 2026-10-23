@@ -1,0 +1,58 @@
+{
+  "positive": {
+    "status": "accepted",
+    "worktrees_observed": 4,
+    "protected_tests": [
+      "alpha-page-exact",
+      "stable-cursor",
+      "unknown-tenant"
+    ],
+    "post_merge_revalidated": true,
+    "worker_kind": "deterministic offline functions",
+    "base": "e928c412bc295d3ecff8a9de77e9d558f13137b1",
+    "candidate": "fab1970aef8dcb860ed9f0691b844d89ec434eda",
+    "tree": "9439d9e961cde1c643ee8b617d101cc16464b7c5"
+  },
+  "rejected": [
+    "scope",
+    "symlink",
+    "dirty",
+    "stale",
+    "mismatch",
+    "tree",
+    "report",
+    "report-digest",
+    "post-merge",
+    "owner-moved",
+    "post-merge-committed"
+  ]
+}
+{
+  "positive": {
+    "status": "accepted",
+    "worktrees_observed": 4,
+    "protected_tests": [
+      "alpha-page-exact",
+      "stable-cursor",
+      "unknown-tenant"
+    ],
+    "post_merge_revalidated": true,
+    "worker_kind": "deterministic offline functions",
+    "base": "ff0adb98b646af187611aef114997830ad387c5b",
+    "candidate": "9226955166c01f7508e440e2aab8fbbc354cb117",
+    "tree": "9439d9e961cde1c643ee8b617d101cc16464b7c5"
+  },
+  "rejected": [
+    "scope",
+    "symlink",
+    "dirty",
+    "stale",
+    "mismatch",
+    "tree",
+    "report",
+    "report-digest",
+    "post-merge",
+    "owner-moved",
+    "post-merge-committed"
+  ]
+}

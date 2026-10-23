@@ -1,0 +1,1 @@
+All 17 final pages inspected in proofsheet-01 through proofsheet-06; individual rechecks: proof-12-04, proof-12-07, proof-13-09. No blocking clipping/overlap/arrow-crossing defect. Small code/diagram text, pale highlighting and Chapter 13 page 9–10 paragraph continuation are documented in REVIEW.md. Native Word unverified.

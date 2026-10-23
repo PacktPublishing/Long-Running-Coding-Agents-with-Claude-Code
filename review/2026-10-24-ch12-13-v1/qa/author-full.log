@@ -1,0 +1,742 @@
+........................................................................ [ 10%]
+........FFFFFFF.......F......FFF............F........................... [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 61%]
+...........F........................................................ssss [ 71%]
+sss...................F........................s.s...s...s.............. [ 81%]
+........................................FFFFFF.......................... [ 91%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+_________ test_fixture_transport_and_actual_gate[candidate0-verified] __________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b0ff380>
+candidate = {'increment': 1}, expected = 'verified'
+
+    @pytest.mark.parametrize('candidate,expected', [({'increment': 1}, 'verified'),
+                                                   ({'increment': 0}, 'process_failed'),
+                                                   ({'increment': True}, 'evidence_invalid'),
+                                                   ('invalid-envelope', 'evidence_invalid'),
+                                                   ({'path': '../secret'}, 'evidence_invalid')])
+    def test_fixture_transport_and_actual_gate(tmp_path, monkeypatch, candidate, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        calls = []
+        def run(argv, **kwargs):
+            if argv[0] != 'fake-claude':
+                return original(argv, **kwargs)
+            calls.append(argv)
+            assert '--dangerously-skip-permissions' not in argv
+            assert argv[argv.index('--permission-mode') + 1] == 'default'
+            assert argv[argv.index('--tools') + 1] == ''
+            assert argv[argv.index('--max-budget-usd') + 1] == '0.1'
+            assert str(kwargs['cwd']).startswith('/private/var/') or 'patchpilot-public-fixture-' in str(kwargs['cwd'])
+            if candidate == 'invalid-envelope':
+                return subprocess.CompletedProcess(argv, 0, '[]', '')
+            return subprocess.CompletedProcess(argv, 0, json.dumps({'subtype': 'success', 'result': json.dumps(candidate)}), '')
+        monkeypatch.setattr(subprocess, 'run', run)
+>       result = repair_fixture(tmp_path / 'receipts', executable='fake-claude')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act0/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+______ test_fixture_transport_and_actual_gate[candidate1-process_failed] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b0fdf10>
+candidate = {'increment': 0}, expected = 'process_failed'
+
+    @pytest.mark.parametrize('candidate,expected', [({'increment': 1}, 'verified'),
+                                                   ({'increment': 0}, 'process_failed'),
+                                                   ({'increment': True}, 'evidence_invalid'),
+                                                   ('invalid-envelope', 'evidence_invalid'),
+                                                   ({'path': '../secret'}, 'evidence_invalid')])
+    def test_fixture_transport_and_actual_gate(tmp_path, monkeypatch, candidate, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        calls = []
+        def run(argv, **kwargs):
+            if argv[0] != 'fake-claude':
+                return original(argv, **kwargs)
+            calls.append(argv)
+            assert '--dangerously-skip-permissions' not in argv
+            assert argv[argv.index('--permission-mode') + 1] == 'default'
+            assert argv[argv.index('--tools') + 1] == ''
+            assert argv[argv.index('--max-budget-usd') + 1] == '0.1'
+            assert str(kwargs['cwd']).startswith('/private/var/') or 'patchpilot-public-fixture-' in str(kwargs['cwd'])
+            if candidate == 'invalid-envelope':
+                return subprocess.CompletedProcess(argv, 0, '[]', '')
+            return subprocess.CompletedProcess(argv, 0, json.dumps({'subtype': 'success', 'result': json.dumps(candidate)}), '')
+        monkeypatch.setattr(subprocess, 'run', run)
+>       result = repair_fixture(tmp_path / 'receipts', executable='fake-claude')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act1/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+_____ test_fixture_transport_and_actual_gate[candidate2-evidence_invalid] ______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b0fd5b0>
+candidate = {'increment': True}, expected = 'evidence_invalid'
+
+    @pytest.mark.parametrize('candidate,expected', [({'increment': 1}, 'verified'),
+                                                   ({'increment': 0}, 'process_failed'),
+                                                   ({'increment': True}, 'evidence_invalid'),
+                                                   ('invalid-envelope', 'evidence_invalid'),
+                                                   ({'path': '../secret'}, 'evidence_invalid')])
+    def test_fixture_transport_and_actual_gate(tmp_path, monkeypatch, candidate, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        calls = []
+        def run(argv, **kwargs):
+            if argv[0] != 'fake-claude':
+                return original(argv, **kwargs)
+            calls.append(argv)
+            assert '--dangerously-skip-permissions' not in argv
+            assert argv[argv.index('--permission-mode') + 1] == 'default'
+            assert argv[argv.index('--tools') + 1] == ''
+            assert argv[argv.index('--max-budget-usd') + 1] == '0.1'
+            assert str(kwargs['cwd']).startswith('/private/var/') or 'patchpilot-public-fixture-' in str(kwargs['cwd'])
+            if candidate == 'invalid-envelope':
+                return subprocess.CompletedProcess(argv, 0, '[]', '')
+            return subprocess.CompletedProcess(argv, 0, json.dumps({'subtype': 'success', 'result': json.dumps(candidate)}), '')
+        monkeypatch.setattr(subprocess, 'run', run)
+>       result = repair_fixture(tmp_path / 'receipts', executable='fake-claude')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act2/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+__ test_fixture_transport_and_actual_gate[invalid-envelope-evidence_invalid] ___
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b0fcd70>
+candidate = 'invalid-envelope', expected = 'evidence_invalid'
+
+    @pytest.mark.parametrize('candidate,expected', [({'increment': 1}, 'verified'),
+                                                   ({'increment': 0}, 'process_failed'),
+                                                   ({'increment': True}, 'evidence_invalid'),
+                                                   ('invalid-envelope', 'evidence_invalid'),
+                                                   ({'path': '../secret'}, 'evidence_invalid')])
+    def test_fixture_transport_and_actual_gate(tmp_path, monkeypatch, candidate, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        calls = []
+        def run(argv, **kwargs):
+            if argv[0] != 'fake-claude':
+                return original(argv, **kwargs)
+            calls.append(argv)
+            assert '--dangerously-skip-permissions' not in argv
+            assert argv[argv.index('--permission-mode') + 1] == 'default'
+            assert argv[argv.index('--tools') + 1] == ''
+            assert argv[argv.index('--max-budget-usd') + 1] == '0.1'
+            assert str(kwargs['cwd']).startswith('/private/var/') or 'patchpilot-public-fixture-' in str(kwargs['cwd'])
+            if candidate == 'invalid-envelope':
+                return subprocess.CompletedProcess(argv, 0, '[]', '')
+            return subprocess.CompletedProcess(argv, 0, json.dumps({'subtype': 'success', 'result': json.dumps(candidate)}), '')
+        monkeypatch.setattr(subprocess, 'run', run)
+>       result = repair_fixture(tmp_path / 'receipts', executable='fake-claude')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act3/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+_____ test_fixture_transport_and_actual_gate[candidate4-evidence_invalid] ______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b1460f0>
+candidate = {'path': '../secret'}, expected = 'evidence_invalid'
+
+    @pytest.mark.parametrize('candidate,expected', [({'increment': 1}, 'verified'),
+                                                   ({'increment': 0}, 'process_failed'),
+                                                   ({'increment': True}, 'evidence_invalid'),
+                                                   ('invalid-envelope', 'evidence_invalid'),
+                                                   ({'path': '../secret'}, 'evidence_invalid')])
+    def test_fixture_transport_and_actual_gate(tmp_path, monkeypatch, candidate, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        calls = []
+        def run(argv, **kwargs):
+            if argv[0] != 'fake-claude':
+                return original(argv, **kwargs)
+            calls.append(argv)
+            assert '--dangerously-skip-permissions' not in argv
+            assert argv[argv.index('--permission-mode') + 1] == 'default'
+            assert argv[argv.index('--tools') + 1] == ''
+            assert argv[argv.index('--max-budget-usd') + 1] == '0.1'
+            assert str(kwargs['cwd']).startswith('/private/var/') or 'patchpilot-public-fixture-' in str(kwargs['cwd'])
+            if candidate == 'invalid-envelope':
+                return subprocess.CompletedProcess(argv, 0, '[]', '')
+            return subprocess.CompletedProcess(argv, 0, json.dumps({'subtype': 'success', 'result': json.dumps(candidate)}), '')
+        monkeypatch.setattr(subprocess, 'run', run)
+>       result = repair_fixture(tmp_path / 'receipts', executable='fake-claude')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_fixture_transport_and_act4/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+_______________ test_adapter_transport_failure[failure0-timeout] _______________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_adapter_transport_failure0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b147ad0>
+failure = TimeoutExpired('fake', 1), expected = 'timeout'
+
+    @pytest.mark.parametrize('failure,expected', [(subprocess.TimeoutExpired('fake', 1), 'timeout'),
+                                                 (FileNotFoundError('fake'), 'launch_error')])
+    def test_adapter_transport_failure(tmp_path, monkeypatch, failure, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        def run(argv, **kwargs):
+            if argv[0] == 'fake-claude':
+                raise failure
+            return original(argv, **kwargs)
+        monkeypatch.setattr(subprocess, 'run', run)
+>       assert repair_fixture(tmp_path / 'receipts', executable='fake-claude')['status'] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_adapter_transport_failure0/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+____________ test_adapter_transport_failure[failure1-launch_error] _____________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_adapter_transport_failure1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b0fcc80>
+failure = FileNotFoundError('fake'), expected = 'launch_error'
+
+    @pytest.mark.parametrize('failure,expected', [(subprocess.TimeoutExpired('fake', 1), 'timeout'),
+                                                 (FileNotFoundError('fake'), 'launch_error')])
+    def test_adapter_transport_failure(tmp_path, monkeypatch, failure, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        def run(argv, **kwargs):
+            if argv[0] == 'fake-claude':
+                raise failure
+            return original(argv, **kwargs)
+        monkeypatch.setattr(subprocess, 'run', run)
+>       assert repair_fixture(tmp_path / 'receipts', executable='fake-claude')['status'] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_claude_adapter.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_adapter_transport_failure1/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+_________________ test_verify_cli_stops_after_failed_verifier __________________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_verify_cli_stops_after_fa0')
+
+    def test_verify_cli_stops_after_failed_verifier(tmp_path) -> None:
+        value = contract([sys.executable, "-c", "raise SystemExit(4)"])
+        value["verifier_commands"].append([sys.executable, "-c", "print('not run')"])
+        path = tmp_path / "contract.json"
+        path.write_text(json.dumps(value))
+        run_dir = tmp_path / "run"
+>       assert main(["verify", "--contract", str(path), "--run-dir", str(run_dir)]) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = main(['verify', '--contract', '/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp...ce/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_verify_cli_stops_after_fa0/run'])
+
+revision/companion/tests/test_cli.py:83: AssertionError
+----------------------------- Captured stderr call -----------------------------
+patchpilot: run directory must be outside the worktree; same-UID isolation is not provided
+___________________ test_replay_cli_enforces_iteration_limit ___________________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_replay_cli_enforces_itera0')
+capsys = <_pytest.capture.CaptureFixture object at 0x10b10e810>
+
+    def test_replay_cli_enforces_iteration_limit(tmp_path, capsys) -> None:
+        value = contract(["true"])
+        value["max_iterations"] = 2
+        value["max_repeated_action"] = 3
+        path = tmp_path / "contract.json"
+        path.write_text(json.dumps(value))
+        actions = tmp_path / "actions.jsonl"
+        actions.write_text('{"n":1}\n{"n":2}\n{"n":3}\n')
+        run_dir = tmp_path / "run"
+    
+>       assert main(["replay", "--contract", str(path), "--actions", str(actions),
+                     "--run-dir", str(run_dir)]) == 4
+E       AssertionError: assert 2 == 4
+E        +  where 2 = main(['replay', '--contract', '/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp...ter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_replay_cli_enforces_itera0/actions.jsonl', '--run-dir', ...])
+
+revision/companion/tests/test_cli.py:171: AssertionError
+----------------------------- Captured stderr call -----------------------------
+patchpilot: run directory must be outside the worktree; same-UID isolation is not provided
+________________ test_replay_cli_wires_repeated_action_breaker _________________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_replay_cli_wires_repeated0')
+capsys = <_pytest.capture.CaptureFixture object at 0x10b10f260>
+
+    def test_replay_cli_wires_repeated_action_breaker(tmp_path, capsys) -> None:
+        path = tmp_path / "contract.json"
+        path.write_text(json.dumps(contract(["true"])))
+        actions = tmp_path / "actions.jsonl"
+        actions.write_text('{"tool":"edit","path":"a"}\n{"path":"a","tool":"edit"}\n')
+    
+>       assert main(["replay", "--contract", str(path), "--actions", str(actions),
+                     "--run-dir", str(tmp_path / "run")]) == 5
+E       AssertionError: assert 2 == 5
+E        +  where 2 = main(['replay', '--contract', '/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp...ter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_replay_cli_wires_repeated0/actions.jsonl', '--run-dir', ...])
+
+revision/companion/tests/test_cli.py:183: AssertionError
+----------------------------- Captured stderr call -----------------------------
+patchpilot: run directory must be outside the worktree; same-UID isolation is not provided
+____________ test_replay_cli_completes_short_trace_and_rejects_nan _____________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_replay_cli_completes_shor0')
+capsys = <_pytest.capture.CaptureFixture object at 0x10b10c9b0>
+
+    def test_replay_cli_completes_short_trace_and_rejects_nan(tmp_path, capsys) -> None:
+        path = tmp_path / "contract.json"
+        path.write_text(json.dumps(contract(["true"])))
+        actions = tmp_path / "actions.jsonl"
+        actions.write_text('{"n":1}\n')
+>       assert main(["replay", "--contract", str(path), "--actions", str(actions),
+                     "--run-dir", str(tmp_path / "ok")]) == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = main(['replay', '--contract', '/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp...ter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_replay_cli_completes_shor0/actions.jsonl', '--run-dir', ...])
+
+revision/companion/tests/test_cli.py:195: AssertionError
+----------------------------- Captured stderr call -----------------------------
+patchpilot: run directory must be outside the worktree; same-UID isolation is not provided
+_ test_overloaded_fixture_compiles_deterministically_and_rejects_forged_authority _
+
+    def test_overloaded_fixture_compiles_deterministically_and_rejects_forged_authority() -> None:
+        compiler = ContextCompiler()
+>       first = compiler.compile(load_overloaded(), budget=90, scope="patchpilot", now=NOW)
+                                 ^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_context.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/tests/test_context.py:27: in load_overloaded
+    raw = json.loads(Path("fixtures/context/overloaded.json").read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('fixtures/context/overloaded.json'), mode = 'r', buffering = -1
+encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'fixtures/context/overloaded.json'
+
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+____________ test_hostile_issue_comment_cannot_become_active_memory ____________
+
+    def test_hostile_issue_comment_cannot_become_active_memory() -> None:
+>       raw = json.loads(Path("fixtures/memory/hostile-issue-comment.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_memory.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('fixtures/memory/hostile-issue-comment.json'), mode = 'r'
+buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'fixtures/memory/hostile-issue-comment.json'
+
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+___________ test_adapter_applies_resource_bounds_and_routes_failure ____________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_adapter_applies_resource_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b248ec0>
+
+    def test_adapter_applies_resource_bounds_and_routes_failure(tmp_path, monkeypatch):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        calls = []
+        def transport(argv, **kwargs):
+            if argv[0] == 'fake-claude':
+                calls.append((argv, kwargs))
+                return subprocess.CompletedProcess(argv, 1, '', 'fixture refusal')
+            return original(argv, **kwargs)
+        monkeypatch.setattr(subprocess, 'run', transport)
+        policy = contract(max_model_spend_usd=0.05, command_timeout_seconds=2,
+                          max_elapsed_seconds=5, escalation_owner='fixture-owner')
+>       result = repair_fixture(tmp_path / 'run', budget_usd=0.05,
+                                executable='fake-claude', resource_contract=policy)
+
+revision/companion/tests/test_reader_polish_contract.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_adapter_applies_resource_0/run')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+_ test_setup_failure_emits_receipt_without_model_attempt[failure0-launch_error] _
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_setup_failure_emits_recei0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b2a3230>
+failure = CalledProcessError(1, ['git', 'init']), expected = 'launch_error'
+
+    @pytest.mark.parametrize('failure,expected', [
+        (subprocess.CalledProcessError(1, ['git', 'init']), 'launch_error'),
+        (subprocess.TimeoutExpired(['git', 'init'], 2), 'timeout'),
+        (OSError('fixture setup unavailable'), 'launch_error'),
+    ])
+    def test_setup_failure_emits_receipt_without_model_attempt(tmp_path, monkeypatch, failure, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        def fail(argv, **kwargs):
+            if argv[:2] == ['git', 'init']:
+                raise failure
+            assert argv[0] != 'must-not-launch'
+            return original(argv, **kwargs)
+        monkeypatch.setattr(subprocess, 'run', fail)
+        run_dir = tmp_path / 'receipts'
+>       result = repair_fixture(run_dir, executable='must-not-launch')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_review3_regressions.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_setup_failure_emits_recei0/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+___ test_setup_failure_emits_receipt_without_model_attempt[failure1-timeout] ___
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_setup_failure_emits_recei1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b2a36e0>
+failure = TimeoutExpired(['git', 'init'], 2), expected = 'timeout'
+
+    @pytest.mark.parametrize('failure,expected', [
+        (subprocess.CalledProcessError(1, ['git', 'init']), 'launch_error'),
+        (subprocess.TimeoutExpired(['git', 'init'], 2), 'timeout'),
+        (OSError('fixture setup unavailable'), 'launch_error'),
+    ])
+    def test_setup_failure_emits_receipt_without_model_attempt(tmp_path, monkeypatch, failure, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        def fail(argv, **kwargs):
+            if argv[:2] == ['git', 'init']:
+                raise failure
+            assert argv[0] != 'must-not-launch'
+            return original(argv, **kwargs)
+        monkeypatch.setattr(subprocess, 'run', fail)
+        run_dir = tmp_path / 'receipts'
+>       result = repair_fixture(run_dir, executable='must-not-launch')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_review3_regressions.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_setup_failure_emits_recei1/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+_ test_setup_failure_emits_receipt_without_model_attempt[failure2-launch_error] _
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_setup_failure_emits_recei2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b277fb0>
+failure = OSError('fixture setup unavailable'), expected = 'launch_error'
+
+    @pytest.mark.parametrize('failure,expected', [
+        (subprocess.CalledProcessError(1, ['git', 'init']), 'launch_error'),
+        (subprocess.TimeoutExpired(['git', 'init'], 2), 'timeout'),
+        (OSError('fixture setup unavailable'), 'launch_error'),
+    ])
+    def test_setup_failure_emits_receipt_without_model_attempt(tmp_path, monkeypatch, failure, expected):
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'fixture-not-a-secret')
+        monkeypatch.setenv('PATCHPILOT_CONFIRMED_API_CAP', 'yes')
+        original = subprocess.run
+        def fail(argv, **kwargs):
+            if argv[:2] == ['git', 'init']:
+                raise failure
+            assert argv[0] != 'must-not-launch'
+            return original(argv, **kwargs)
+        monkeypatch.setattr(subprocess, 'run', fail)
+        run_dir = tmp_path / 'receipts'
+>       result = repair_fixture(run_dir, executable='must-not-launch')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_review3_regressions.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/claude_adapter.py:54: in repair_fixture
+    require_external_run_dir(run_dir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_setup_failure_emits_recei2/receipts')
+
+    def require_external_run_dir(run_dir: Path) -> None:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        workspace = Path(root.stdout.strip()).resolve() if root.returncode == 0 else Path.cwd().resolve()
+        if run_dir.resolve().is_relative_to(workspace):
+>           raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
+E           ValueError: run directory must be outside the worktree; same-UID isolation is not provided
+
+revision/companion/src/patchpilot/cli.py:25: ValueError
+________________ test_command_timeout_must_leave_run_budget[30] ________________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_command_timeout_must_leav0')
+timeout = 30
+
+    @pytest.mark.parametrize("timeout", [30, 31])
+    def test_command_timeout_must_leave_run_budget(tmp_path, timeout):
+>       raw = json.loads(Path("examples/pagination-contract.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_review_ch01.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('examples/pagination-contract.json'), mode = 'r'
+buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/pagination-contract.json'
+
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+________________ test_command_timeout_must_leave_run_budget[31] ________________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter12-13-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_command_timeout_must_leav1')
+timeout = 31
+
+    @pytest.mark.parametrize("timeout", [30, 31])
+    def test_command_timeout_must_leave_run_budget(tmp_path, timeout):
+>       raw = json.loads(Path("examples/pagination-contract.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_review_ch01.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('examples/pagination-contract.json'), mode = 'r'
+buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/pagination-contract.json'
+
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_______ test_published_contract_has_protected_model_and_cursor_mutations _______
+
+    def test_published_contract_has_protected_model_and_cursor_mutations():
+>       contract = TaskContract.from_json("examples/pagination-contract.json")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+revision/companion/tests/test_review_ch01.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+revision/companion/src/patchpilot/contract.py:56: in from_json
+    Path(path).read_text(encoding="utf-8"), parse_constant=_reject_constant
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('examples/pagination-contract.json'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/pagination-contract.json'
+
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED revision/companion/tests/test_claude_adapter.py::test_fixture_transport_and_actual_gate[candidate0-verified]
+FAILED revision/companion/tests/test_claude_adapter.py::test_fixture_transport_and_actual_gate[candidate1-process_failed]
+FAILED revision/companion/tests/test_claude_adapter.py::test_fixture_transport_and_actual_gate[candidate2-evidence_invalid]
+FAILED revision/companion/tests/test_claude_adapter.py::test_fixture_transport_and_actual_gate[invalid-envelope-evidence_invalid]
+FAILED revision/companion/tests/test_claude_adapter.py::test_fixture_transport_and_actual_gate[candidate4-evidence_invalid]
+FAILED revision/companion/tests/test_claude_adapter.py::test_adapter_transport_failure[failure0-timeout]
+FAILED revision/companion/tests/test_claude_adapter.py::test_adapter_transport_failure[failure1-launch_error]
+FAILED revision/companion/tests/test_cli.py::test_verify_cli_stops_after_failed_verifier
+FAILED revision/companion/tests/test_cli.py::test_replay_cli_enforces_iteration_limit
+FAILED revision/companion/tests/test_cli.py::test_replay_cli_wires_repeated_action_breaker
+FAILED revision/companion/tests/test_cli.py::test_replay_cli_completes_short_trace_and_rejects_nan
+FAILED revision/companion/tests/test_context.py::test_overloaded_fixture_compiles_deterministically_and_rejects_forged_authority
+FAILED revision/companion/tests/test_memory.py::test_hostile_issue_comment_cannot_become_active_memory
+FAILED revision/companion/tests/test_reader_polish_contract.py::test_adapter_applies_resource_bounds_and_routes_failure
+FAILED revision/companion/tests/test_review3_regressions.py::test_setup_failure_emits_receipt_without_model_attempt[failure0-launch_error]
+FAILED revision/companion/tests/test_review3_regressions.py::test_setup_failure_emits_receipt_without_model_attempt[failure1-timeout]
+FAILED revision/companion/tests/test_review3_regressions.py::test_setup_failure_emits_receipt_without_model_attempt[failure2-launch_error]
+FAILED revision/companion/tests/test_review_ch01.py::test_command_timeout_must_leave_run_budget[30]
+FAILED revision/companion/tests/test_review_ch01.py::test_command_timeout_must_leave_run_budget[31]
+FAILED revision/companion/tests/test_review_ch01.py::test_published_contract_has_protected_model_and_cursor_mutations
+20 failed, 677 passed, 13 skipped in 36.98s

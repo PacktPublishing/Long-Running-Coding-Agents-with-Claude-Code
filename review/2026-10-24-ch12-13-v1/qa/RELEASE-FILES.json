@@ -1,0 +1,7 @@
+[
+  "examples/chapter_12_demo.py",
+  "examples/chapter_13_demo.py",
+  "tests/test_ch12_13_review.py",
+  "tests/test_recovery_budgets.py",
+  "tests/test_isolated_work.py"
+]

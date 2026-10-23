@@ -1,0 +1,124 @@
+{
+  "cost_per_verified_fixture": 6.0,
+  "denied": {
+    "calls": 1,
+    "observed_units": 3,
+    "reserved_units": 0,
+    "status": "budget-stop",
+    "trace": [
+      "transient-no-effect"
+    ]
+  },
+  "limited": {
+    "calls": 3,
+    "observed_units": 9,
+    "reserved_units": 0,
+    "status": "attempt-limit",
+    "trace": [
+      "transient-no-effect",
+      "transient-no-effect",
+      "transient-no-effect"
+    ]
+  },
+  "recovered": {
+    "calls": 2,
+    "observed_units": 6,
+    "reserved_units": 0,
+    "status": "verified-fixture",
+    "trace": [
+      "transient-no-effect",
+      "ok"
+    ]
+  },
+  "rollback": {
+    "forward": "written",
+    "protected_decision": "rejected",
+    "repeat": "already_done",
+    "rollback": "written",
+    "scope": "separate disposable rollback copy",
+    "weak_test_passed": true
+  },
+  "semantic": {
+    "calls": 1,
+    "observed_units": 3,
+    "reserved_units": 0,
+    "status": "human-escalation",
+    "trace": [
+      "semantic"
+    ]
+  },
+  "synthetic": true,
+  "unknown": {
+    "calls": 1,
+    "observed_units": 0,
+    "reserved_units": 4,
+    "status": "reconcile-and-escalate",
+    "trace": [
+      "unknown-effect"
+    ]
+  }
+}
+{
+  "cost_per_verified_fixture": 6.0,
+  "denied": {
+    "calls": 1,
+    "observed_units": 3,
+    "reserved_units": 0,
+    "status": "budget-stop",
+    "trace": [
+      "transient-no-effect"
+    ]
+  },
+  "limited": {
+    "calls": 3,
+    "observed_units": 9,
+    "reserved_units": 0,
+    "status": "attempt-limit",
+    "trace": [
+      "transient-no-effect",
+      "transient-no-effect",
+      "transient-no-effect"
+    ]
+  },
+  "recovered": {
+    "calls": 2,
+    "observed_units": 6,
+    "reserved_units": 0,
+    "status": "verified-fixture",
+    "trace": [
+      "transient-no-effect",
+      "ok"
+    ]
+  },
+  "rollback": {
+    "forward": "written",
+    "protected_decision": "rejected",
+    "repeat": "already_done",
+    "rollback": "written",
+    "scope": "separate disposable rollback copy",
+    "weak_test_passed": true
+  },
+  "semantic": {
+    "calls": 1,
+    "observed_units": 3,
+    "reserved_units": 0,
+    "status": "human-escalation",
+    "trace": [
+      "semantic"
+    ]
+  },
+  "synthetic": true,
+  "unknown": {
+    "calls": 1,
+    "observed_units": 0,
+    "reserved_units": 4,
+    "status": "reconcile-and-escalate",
+    "trace": [
+      "unknown-effect"
+    ]
+  }
+}
+ERROR: file or directory not found: tests/test_recovery_budgets.py
+
+
+no tests ran in 0.00s
