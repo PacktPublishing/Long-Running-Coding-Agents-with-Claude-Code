@@ -1,0 +1,54 @@
+{
+  "slice-first": {
+    "decision": "rejected",
+    "narrow_passed": true,
+    "receipt": {
+      "accepted": false,
+      "candidate_sha256": "a2f7ccd5cfdec83a6c7a039780df819f76a4ff96a9b6135cd7a38e4bc00f19ee",
+      "reference_sha256": "f03de4c106c38af7e0d9e398b28bb7fe57e9b23c57d775cbb2fdb429780ef145",
+      "schema_version": "1.0.0",
+      "skill": "patchpilot-verify",
+      "status": "rejected",
+      "tests": {
+        "alpha-page-exact": false,
+        "stable-cursor": false,
+        "unknown-tenant": true
+      }
+    }
+  },
+  "tenant-first": {
+    "decision": "accepted",
+    "narrow_passed": true,
+    "receipt": {
+      "accepted": true,
+      "candidate_sha256": "6116dcda3cc8c9650aa138f405e4db2b200c43821cbcffa74bebda873e4d661b",
+      "reference_sha256": "f03de4c106c38af7e0d9e398b28bb7fe57e9b23c57d775cbb2fdb429780ef145",
+      "schema_version": "1.0.0",
+      "skill": "patchpilot-verify",
+      "status": "accepted",
+      "tests": {
+        "alpha-page-exact": true,
+        "stable-cursor": true,
+        "unknown-tenant": true
+      }
+    }
+  },
+  "unfiltered": {
+    "decision": "rejected",
+    "narrow_passed": true,
+    "receipt": {
+      "accepted": false,
+      "candidate_sha256": "4a9cb4f0b446491062ff59c24307db9904eb5d3f22bb0c99d8ba46caafdb07b4",
+      "reference_sha256": "f03de4c106c38af7e0d9e398b28bb7fe57e9b23c57d775cbb2fdb429780ef145",
+      "schema_version": "1.0.0",
+      "skill": "patchpilot-verify",
+      "status": "rejected",
+      "tests": {
+        "alpha-page-exact": false,
+        "stable-cursor": false,
+        "unknown-tenant": false
+      }
+    }
+  }
+}
+.............................                                            [100%]

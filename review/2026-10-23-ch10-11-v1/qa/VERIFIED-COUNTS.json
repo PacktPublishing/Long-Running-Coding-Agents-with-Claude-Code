@@ -1,0 +1,31 @@
+{
+  "release-full": {
+    "tests": 564,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 564
+  },
+  "author-full": {
+    "tests": 711,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 13,
+    "passed": 698
+  },
+  "coverage": {
+    "covered_lines": 1632,
+    "num_statements": 1750,
+    "percent_covered": 93.25714285714285,
+    "percent_covered_display": "93",
+    "missing_lines": 118,
+    "excluded_lines": 3,
+    "percent_statements_covered": 93.25714285714285,
+    "percent_statements_covered_display": "93"
+  },
+  "disk": {
+    "total": 500091064320,
+    "used": 305079816192,
+    "free": 195011248128
+  }
+}

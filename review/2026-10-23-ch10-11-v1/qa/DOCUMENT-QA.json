@@ -1,0 +1,34 @@
+[
+  {
+    "chapter": 10,
+    "unchanged_nonbody_nonfooter_parts": 16,
+    "original_comments": 0,
+    "invented_comments": 0,
+    "exact_code_listings": 3,
+    "paragraphs": 147,
+    "pages": 9,
+    "missing": [],
+    "outside_page_words": [],
+    "sha256": {
+      "B42614_10-review-corrections.docx": "6bf1eda32fb7231f93bed66290ab1359f56460f8088ab9b88043b6d1ae20b103",
+      "B42614_10-review-corrections.pdf": "b6aa1df509030e960034f0e6d428b53475d5bc41d1cfe12db6c65ab8e67239a4",
+      "chapter-10-verification-is-the-product.md": "e01a6f752af7aa09833db8ead9dbc0223ce2aa552745b9d92828cfd07b02aaae"
+    }
+  },
+  {
+    "chapter": 11,
+    "unchanged_nonbody_nonfooter_parts": 16,
+    "original_comments": 0,
+    "invented_comments": 0,
+    "exact_code_listings": 5,
+    "paragraphs": 146,
+    "pages": 8,
+    "missing": [],
+    "outside_page_words": [],
+    "sha256": {
+      "B42614_11-review-corrections.docx": "aa454afa6cfbd0fd9719d8ffd45e2dde41dc94388de1438fbaf0750bb4d02737",
+      "B42614_11-review-corrections.pdf": "376c81af0cfcbaca341e347b9215ad4451b3f9b530199600d0a8c06244307884",
+      "chapter-11-evals-and-feedback-that-improve-the-next-run.md": "9425f47e48290cde8fdcd846f33d3c7be1a740a6329b083847d66cd72ab0e43e"
+    }
+  }
+]

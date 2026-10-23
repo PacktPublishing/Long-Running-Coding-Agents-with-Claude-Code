@@ -1,0 +1,123 @@
+FFFFFF..                                                                 [100%]
+=================================== FAILURES ===================================
+____ test_numeric_boolean_aliases_are_not_exact_evidence[correct-baseline] _____
+
+side = 'baseline', field = 'correct'
+
+    @pytest.mark.parametrize('side', ['baseline', 'candidate'])
+    @pytest.mark.parametrize('field', ['correct', 'disclosure', 'cost'])
+    def test_numeric_boolean_aliases_are_not_exact_evidence(side, field):
+        baseline = EVAL['evaluate']('slice-first')
+        candidate = EVAL['evaluate']('local-exception')
+        target = baseline if side == 'baseline' else candidate
+        if field == 'cost':
+            target[field] = float(target[field])
+        else:
+            target['observations'][0][field] = int(target['observations'][0][field])
+>       with pytest.raises(ValueError, match='invalid evidence'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch10_11_review.py:23: Failed
+____ test_numeric_boolean_aliases_are_not_exact_evidence[correct-candidate] ____
+
+side = 'candidate', field = 'correct'
+
+    @pytest.mark.parametrize('side', ['baseline', 'candidate'])
+    @pytest.mark.parametrize('field', ['correct', 'disclosure', 'cost'])
+    def test_numeric_boolean_aliases_are_not_exact_evidence(side, field):
+        baseline = EVAL['evaluate']('slice-first')
+        candidate = EVAL['evaluate']('local-exception')
+        target = baseline if side == 'baseline' else candidate
+        if field == 'cost':
+            target[field] = float(target[field])
+        else:
+            target['observations'][0][field] = int(target['observations'][0][field])
+>       with pytest.raises(ValueError, match='invalid evidence'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch10_11_review.py:23: Failed
+___ test_numeric_boolean_aliases_are_not_exact_evidence[disclosure-baseline] ___
+
+side = 'baseline', field = 'disclosure'
+
+    @pytest.mark.parametrize('side', ['baseline', 'candidate'])
+    @pytest.mark.parametrize('field', ['correct', 'disclosure', 'cost'])
+    def test_numeric_boolean_aliases_are_not_exact_evidence(side, field):
+        baseline = EVAL['evaluate']('slice-first')
+        candidate = EVAL['evaluate']('local-exception')
+        target = baseline if side == 'baseline' else candidate
+        if field == 'cost':
+            target[field] = float(target[field])
+        else:
+            target['observations'][0][field] = int(target['observations'][0][field])
+>       with pytest.raises(ValueError, match='invalid evidence'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch10_11_review.py:23: Failed
+__ test_numeric_boolean_aliases_are_not_exact_evidence[disclosure-candidate] ___
+
+side = 'candidate', field = 'disclosure'
+
+    @pytest.mark.parametrize('side', ['baseline', 'candidate'])
+    @pytest.mark.parametrize('field', ['correct', 'disclosure', 'cost'])
+    def test_numeric_boolean_aliases_are_not_exact_evidence(side, field):
+        baseline = EVAL['evaluate']('slice-first')
+        candidate = EVAL['evaluate']('local-exception')
+        target = baseline if side == 'baseline' else candidate
+        if field == 'cost':
+            target[field] = float(target[field])
+        else:
+            target['observations'][0][field] = int(target['observations'][0][field])
+>       with pytest.raises(ValueError, match='invalid evidence'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch10_11_review.py:23: Failed
+______ test_numeric_boolean_aliases_are_not_exact_evidence[cost-baseline] ______
+
+side = 'baseline', field = 'cost'
+
+    @pytest.mark.parametrize('side', ['baseline', 'candidate'])
+    @pytest.mark.parametrize('field', ['correct', 'disclosure', 'cost'])
+    def test_numeric_boolean_aliases_are_not_exact_evidence(side, field):
+        baseline = EVAL['evaluate']('slice-first')
+        candidate = EVAL['evaluate']('local-exception')
+        target = baseline if side == 'baseline' else candidate
+        if field == 'cost':
+            target[field] = float(target[field])
+        else:
+            target['observations'][0][field] = int(target['observations'][0][field])
+>       with pytest.raises(ValueError, match='invalid evidence'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch10_11_review.py:23: Failed
+_____ test_numeric_boolean_aliases_are_not_exact_evidence[cost-candidate] ______
+
+side = 'candidate', field = 'cost'
+
+    @pytest.mark.parametrize('side', ['baseline', 'candidate'])
+    @pytest.mark.parametrize('field', ['correct', 'disclosure', 'cost'])
+    def test_numeric_boolean_aliases_are_not_exact_evidence(side, field):
+        baseline = EVAL['evaluate']('slice-first')
+        candidate = EVAL['evaluate']('local-exception')
+        target = baseline if side == 'baseline' else candidate
+        if field == 'cost':
+            target[field] = float(target[field])
+        else:
+            target['observations'][0][field] = int(target['observations'][0][field])
+>       with pytest.raises(ValueError, match='invalid evidence'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+revision/companion/tests/test_ch10_11_review.py:23: Failed
+=========================== short test summary info ============================
+FAILED revision/companion/tests/test_ch10_11_review.py::test_numeric_boolean_aliases_are_not_exact_evidence[correct-baseline]
+FAILED revision/companion/tests/test_ch10_11_review.py::test_numeric_boolean_aliases_are_not_exact_evidence[correct-candidate]
+FAILED revision/companion/tests/test_ch10_11_review.py::test_numeric_boolean_aliases_are_not_exact_evidence[disclosure-baseline]
+FAILED revision/companion/tests/test_ch10_11_review.py::test_numeric_boolean_aliases_are_not_exact_evidence[disclosure-candidate]
+FAILED revision/companion/tests/test_ch10_11_review.py::test_numeric_boolean_aliases_are_not_exact_evidence[cost-baseline]
+FAILED revision/companion/tests/test_ch10_11_review.py::test_numeric_boolean_aliases_are_not_exact_evidence[cost-candidate]

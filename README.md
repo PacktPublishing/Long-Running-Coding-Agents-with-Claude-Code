@@ -1,8 +1,10 @@
 # Loop Engineering with Claude Code
 
-Companion code for **Chapters 1–9**. This release contains those chapters' PatchPilot exercises and shared dependencies. Chapters 10–17 are not yet included.
+Companion code for **Chapters 1–11**. This release contains those chapters' PatchPilot exercises and shared dependencies. Chapters 12–17 are not yet included.
 
 Chapters 8–9 review revision: **521 passed; 93.26% package statement coverage**. See [review and executed evidence](review/2026-10-23-ch08-09-v1/REVIEW.md). Run `uv run --frozen python examples/chapter_08_demo.py` and `uv run --frozen python examples/chapter_09_demo.py` from `companion/`. Receipt input bounds and immutable recovery inputs have negative regressions. Same-user report forgery, FIFO blocking, hostile filesystem races and live Claude integration remain outside the verified guarantees.
+
+Chapters 10–11 review revision: **564 passed; 93.26% package statement coverage**, excluding standalone demos from that denominator. See [review and evidence](review/2026-10-23-ch10-11-v1/REVIEW.md). Exact-type evidence comparison rejects Boolean/integer and integer/float aliases. A matching-digest forged report still falsely passes the unauthenticated Chapter 10 consumer; its regression documents that limitation.
 
 ## Chapter guide
 
@@ -19,8 +21,10 @@ Paths below are relative to `companion/`, matching the book's `cd companion` com
 | 7 — Skills are versioned operating procedures | `skills/patchpilot-diagnose/`, `skills/patchpilot-verify/`, `examples/chapter_07_demo.py`, `tests/test_skills.py`, `tests/test_ch06_07_review.py` |
 | 8 — Hooks and deterministic gates | `src/patchpilot/{gates,hook_adapter,hook_replay}.py`, `hooks/`, `fixtures/hooks/`, `examples/chapter_08_demo.py`, hook/gate regression tests |
 | 9 — State, checkpoints and resumable work | `src/patchpilot/checkpoint.py`, `examples/chapter_09_demo.py`, checkpoint and Chapter 9 delivery tests |
+| 10 — Verification is the product | `examples/chapter_10_demo.py`, `tests/test_verification_ladder.py`, `tests/test_ch10_11_review.py` |
+| 11 — Evals and feedback | `examples/chapter_11_demo.py`, `tests/test_evaluation_feedback.py`, `tests/test_ch10_11_review.py` |
 
-The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed. Chapters 10–17 are not included.
+The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed. Chapters 12–17 are not included.
 
 Chapters 6–7 review revision: **365 passed; 95.83% statement coverage** of `patchpilot` on macOS, CPython 3.12.13. Standalone skill scripts are executed by tests but excluded from that coverage denominator. See [review and evidence](review/2026-10-23-ch06-07-v1/REVIEW.md) and [implementation limits](companion/docs/chapter-05-08-implementation-notes.md). Earlier delivery receipts below remain historical and unchanged.
 
