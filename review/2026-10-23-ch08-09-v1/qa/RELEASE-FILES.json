@@ -1,0 +1,18 @@
+[
+  "src/patchpilot/gates.py",
+  "src/patchpilot/hook_adapter.py",
+  "src/patchpilot/hook_replay.py",
+  "src/patchpilot/checkpoint.py",
+  "tests/test_gates.py",
+  "tests/test_hook_adapter.py",
+  "tests/test_hook_boolean_regression.py",
+  "tests/test_checkpoint.py",
+  "tests/test_checkpoint_review.py",
+  "tests/test_chapter_09_delivery.py",
+  "tests/test_ch08_09_review.py",
+  "examples/chapter_08_demo.py",
+  "examples/chapter_09_demo.py",
+  "fixtures/hooks/lifecycle.jsonl",
+  "hooks/recorded_hook.py",
+  "docs/chapter-05-08-implementation-notes.md"
+]

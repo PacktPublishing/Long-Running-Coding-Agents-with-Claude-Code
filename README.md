@@ -1,6 +1,8 @@
 # Loop Engineering with Claude Code
 
-Companion code for **Chapters 1–7**. This release contains those chapters' PatchPilot exercises and shared dependencies. Chapters 8–17 are not yet included.
+Companion code for **Chapters 1–9**. This release contains those chapters' PatchPilot exercises and shared dependencies. Chapters 10–17 are not yet included.
+
+Chapters 8–9 review revision: **521 passed; 93.26% package statement coverage**. See [review and executed evidence](review/2026-10-23-ch08-09-v1/REVIEW.md). Run `uv run --frozen python examples/chapter_08_demo.py` and `uv run --frozen python examples/chapter_09_demo.py` from `companion/`. Receipt input bounds and immutable recovery inputs have negative regressions. Same-user report forgery, FIFO blocking, hostile filesystem races and live Claude integration remain outside the verified guarantees.
 
 ## Chapter guide
 
@@ -15,8 +17,10 @@ Paths below are relative to `companion/`, matching the book's `cd companion` com
 | 5 — Retrieve the smallest useful context | `src/patchpilot/retrieval.py`, `fixtures/retrieval/`, `examples/chapter_05_demo.py`, `tests/test_retrieval.py`, `tests/test_retrieval_review.py` |
 | 6 — Tool access is a privilege boundary | `src/patchpilot/issue_adapter.py`, `fixtures/tools/`, `examples/chapter_06_demo.py`, `tests/test_issue_adapter.py` |
 | 7 — Skills are versioned operating procedures | `skills/patchpilot-diagnose/`, `skills/patchpilot-verify/`, `examples/chapter_07_demo.py`, `tests/test_skills.py`, `tests/test_ch06_07_review.py` |
+| 8 — Hooks and deterministic gates | `src/patchpilot/{gates,hook_adapter,hook_replay}.py`, `hooks/`, `fixtures/hooks/`, `examples/chapter_08_demo.py`, hook/gate regression tests |
+| 9 — State, checkpoints and resumable work | `src/patchpilot/checkpoint.py`, `examples/chapter_09_demo.py`, checkpoint and Chapter 9 delivery tests |
 
-The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed. Chapters 8–17 are not included.
+The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed. Chapters 10–17 are not included.
 
 Chapters 6–7 review revision: **365 passed; 95.83% statement coverage** of `patchpilot` on macOS, CPython 3.12.13. Standalone skill scripts are executed by tests but excluded from that coverage denominator. See [review and evidence](review/2026-10-23-ch06-07-v1/REVIEW.md) and [implementation limits](companion/docs/chapter-05-08-implementation-notes.md). Earlier delivery receipts below remain historical and unchanged.
 

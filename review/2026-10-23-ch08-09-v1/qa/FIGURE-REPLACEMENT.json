@@ -1,0 +1,7 @@
+{
+  "chapter": 9,
+  "part": "word/media/rId24.png",
+  "sha256": "af4c6b47fbb619758a52117444a80f808c45c2b7e29b619cdcb58d26af234778",
+  "source_sha256": "74ffda6053dcf3f9b0d077b1c0e1c01bbfcc64d09df693a102a6cde52f59f869",
+  "implementation": "checkpoint.py:135-154; done match returns already_done; done mismatch blocks; intent before replaces, after reconciles, neither blocks"
+}

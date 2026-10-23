@@ -1,0 +1,24 @@
+..........................                                               [100%]
+{
+  "scope": "offline full-pagination recovery, not general loop integration",
+  "negative_exit": 1,
+  "child_exit": 72,
+  "interrupted_status": "intent",
+  "recovery": "reconciled",
+  "repeat": "already_done",
+  "acceptance_exit": 0,
+  "required_tests_passed": true,
+  "events": [
+    [
+      1,
+      "PP-tenant",
+      "intent"
+    ],
+    [
+      2,
+      "PP-tenant",
+      "reconciled"
+    ]
+  ],
+  "candidate_sha256": "f7e1f00d661137adf5e319744bd56f4ac74c20eaf97625909affa79f634233e9"
+}

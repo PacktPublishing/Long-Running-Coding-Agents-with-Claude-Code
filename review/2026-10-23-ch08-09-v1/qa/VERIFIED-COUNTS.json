@@ -1,0 +1,34 @@
+{
+  "release-full": {
+    "tests": 521,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 521
+  },
+  "author-full": {
+    "tests": 703,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 13,
+    "passed": 690
+  },
+  "scoped": {
+    "tests": 148,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 148
+  },
+  "coverage": {
+    "covered_lines": 1632,
+    "num_statements": 1750,
+    "percent_covered": 93.25714285714285,
+    "percent_covered_display": "93",
+    "missing_lines": 118,
+    "excluded_lines": 3,
+    "percent_statements_covered": 93.25714285714285,
+    "percent_statements_covered_display": "93"
+  },
+  "free_bytes": 195069521920
+}

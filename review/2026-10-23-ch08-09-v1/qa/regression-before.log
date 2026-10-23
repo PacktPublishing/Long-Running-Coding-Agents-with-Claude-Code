@@ -1,0 +1,304 @@
+FFFFFFFFFF.F                                                             [100%]
+=================================== FAILURES ===================================
+______ test_bad_recovery_input_has_no_filesystem_side_effect[before-old] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no0')
+field = 'before', bad = 'old'
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+        with pytest.raises(ValueError):
+>           resume(**args)
+
+tests/test_ch08_09_review.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/patchpilot/checkpoint.py:110: in resume
+    identity = (contract, digest(before), digest(after))
+                          ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = 'old'
+
+    def digest(data: bytes) -> str:
+>       return hashlib.sha256(data).hexdigest()
+               ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Strings must be encoded before hashing
+
+src/patchpilot/checkpoint.py:22: TypeError
+______ test_bad_recovery_input_has_no_filesystem_side_effect[before-None] ______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no1')
+field = 'before', bad = None
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+        with pytest.raises(ValueError):
+>           resume(**args)
+
+tests/test_ch08_09_review.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/patchpilot/checkpoint.py:110: in resume
+    identity = (contract, digest(before), digest(after))
+                          ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = None
+
+    def digest(data: bytes) -> str:
+>       return hashlib.sha256(data).hexdigest()
+               ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: object supporting the buffer API required
+
+src/patchpilot/checkpoint.py:22: TypeError
+______ test_bad_recovery_input_has_no_filesystem_side_effect[before-bad2] ______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no2')
+field = 'before', bad = bytearray(b'old')
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_ch08_09_review.py:25: Failed
+_______ test_bad_recovery_input_has_no_filesystem_side_effect[after-new] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no3')
+field = 'after', bad = 'new'
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+        with pytest.raises(ValueError):
+>           resume(**args)
+
+tests/test_ch08_09_review.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/patchpilot/checkpoint.py:110: in resume
+    identity = (contract, digest(before), digest(after))
+                                          ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = 'new'
+
+    def digest(data: bytes) -> str:
+>       return hashlib.sha256(data).hexdigest()
+               ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Strings must be encoded before hashing
+
+src/patchpilot/checkpoint.py:22: TypeError
+______ test_bad_recovery_input_has_no_filesystem_side_effect[after-None] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no4')
+field = 'after', bad = None
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+        with pytest.raises(ValueError):
+>           resume(**args)
+
+tests/test_ch08_09_review.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/patchpilot/checkpoint.py:110: in resume
+    identity = (contract, digest(before), digest(after))
+                                          ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = None
+
+    def digest(data: bytes) -> str:
+>       return hashlib.sha256(data).hexdigest()
+               ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: object supporting the buffer API required
+
+src/patchpilot/checkpoint.py:22: TypeError
+______ test_bad_recovery_input_has_no_filesystem_side_effect[after-bad5] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no5')
+field = 'after', bad = bytearray(b'new')
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_ch08_09_review.py:25: Failed
+___ test_bad_recovery_input_has_no_filesystem_side_effect[crash-after_wirte] ___
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no6')
+field = 'crash', bad = 'after_wirte'
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_ch08_09_review.py:25: Failed
+______ test_bad_recovery_input_has_no_filesystem_side_effect[crash-None] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no7')
+field = 'crash', bad = None
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_ch08_09_review.py:25: Failed
+______ test_bad_recovery_input_has_no_filesystem_side_effect[crash-bad8] _______
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_bad_recovery_input_has_no8')
+field = 'crash', bad = []
+
+    @pytest.mark.parametrize('field,bad', [
+        ('before', 'old'), ('before', None), ('before', bytearray(b'old')),
+        ('after', 'new'), ('after', None), ('after', bytearray(b'new')),
+        ('crash', 'after_wirte'), ('crash', None), ('crash', []),
+    ])
+    def test_bad_recovery_input_has_no_filesystem_side_effect(tmp_path, field, bad):
+        target = tmp_path / 'pagination.py'
+        target.write_bytes(b'old')
+        args = dict(root=tmp_path, operation='review', before=b'old', after=b'new', crash='')
+        args[field] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_ch08_09_review.py:25: Failed
+______________ test_receipt_byte_budget_invalidates_prior_success ______________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_receipt_byte_budget_inval0')
+
+    def test_receipt_byte_budget_invalidates_prior_success(tmp_path):
+        candidate = sha256(b'candidate').hexdigest()
+        gate = Gate({'fixtures/readme.txt': 'fixture'}, ('tenant',), clock=lambda: 100)
+        path = tmp_path / 'receipt.json'
+        path.write_bytes(receipt(candidate))
+        gate.record_receipt(path, candidate_digest=candidate)
+        # Valid JSON padded beyond the byte budget must fail, not be accepted.
+        path.write_bytes(receipt(candidate, 99) + b' ' * 65536)
+>       with pytest.raises(ValueError, match='receipt exceeds byte limit'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_ch08_09_review.py:47: Failed
+__________________ test_receipt_reads_at_most_budget_plus_one __________________
+
+tmp_path = PosixPath('/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter08-09-review-v1/tmp/pytest-of-thomasdevos/pytest-0/test_receipt_reads_at_most_bud0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101d63b60>
+
+    def test_receipt_reads_at_most_budget_plus_one(tmp_path, monkeypatch):
+        candidate = sha256(b'candidate').hexdigest()
+        gate = Gate({'fixtures/readme.txt': 'fixture'}, ('tenant',), clock=lambda: 100)
+        calls = []
+        class Stream:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size=-1):
+                calls.append(size)
+                assert size == 65537, 'unbounded or incorrectly bounded evidence read'
+                return b' ' * size
+        monkeypatch.setattr(Path, 'open', lambda *args, **kwargs: Stream())
+        with pytest.raises(ValueError, match='receipt exceeds byte limit'):
+>           gate.record_receipt(tmp_path / 'receipt.json', candidate_digest=candidate)
+
+tests/test_ch08_09_review.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/patchpilot/gates.py:177: in record_receipt
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/thomasdevos/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1028: in read_text
+    return f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_ch08_09_review.test_receipt_reads_at_most_budget_plus_one.<locals>.Stream object at 0x101d63830>
+size = -1
+
+    def read(self, size=-1):
+        calls.append(size)
+>       assert size == 65537, 'unbounded or incorrectly bounded evidence read'
+E       AssertionError: unbounded or incorrectly bounded evidence read
+E       assert -1 == 65537
+
+tests/test_ch08_09_review.py:71: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[before-old]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[before-None]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[before-bad2]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[after-new]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[after-None]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[after-bad5]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[crash-after_wirte]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[crash-None]
+FAILED tests/test_ch08_09_review.py::test_bad_recovery_input_has_no_filesystem_side_effect[crash-bad8]
+FAILED tests/test_ch08_09_review.py::test_receipt_byte_budget_invalidates_prior_success
+FAILED tests/test_ch08_09_review.py::test_receipt_reads_at_most_budget_plus_one
+11 failed, 1 passed in 1.45s

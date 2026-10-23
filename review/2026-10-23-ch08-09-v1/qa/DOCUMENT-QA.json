@@ -1,0 +1,34 @@
+[
+  {
+    "chapter": 8,
+    "unchanged_nonbody_nonfooter_parts": 18,
+    "original_comments": 0,
+    "invented_comments": 0,
+    "exact_code_listings": 5,
+    "paragraphs": 189,
+    "pages": 10,
+    "missing": [],
+    "outside_page_words": [],
+    "sha256": {
+      "B42614_08-review-corrections.docx": "56b9e538e1e05439366a361c403052221262e094a4608d4f5501e9e65092ac3a",
+      "B42614_08-review-corrections.pdf": "7fd1cdc64de0a0bbd9f0fe6dcdb6afa3c939d8533dc0c443fd05a4c978acc36d",
+      "chapter-08-hooks-permissions-and-deterministic-gates.md": "0a77d01e77280a044c5ba47c84da83f5b75787c01f9fdd49591b408eeac11377"
+    }
+  },
+  {
+    "chapter": 9,
+    "unchanged_nonbody_nonfooter_parts": 15,
+    "original_comments": 0,
+    "invented_comments": 0,
+    "exact_code_listings": 3,
+    "paragraphs": 138,
+    "pages": 8,
+    "missing": [],
+    "outside_page_words": [],
+    "sha256": {
+      "B42614_09-review-corrections.docx": "ad297a250545682460ae36089a143fb562c73711678072fb1e7677a3316ba12c",
+      "B42614_09-review-corrections.pdf": "58b32bbd50e69cb597457828335126c583947d3056195a28acee9d7aa97ae41c",
+      "chapter-09-state-checkpoints-and-resumable-work.md": "4a83f60f8824625b04dec0093d86d9acb5285abba43b5125a0c37fd1a56286fa"
+    }
+  }
+]
