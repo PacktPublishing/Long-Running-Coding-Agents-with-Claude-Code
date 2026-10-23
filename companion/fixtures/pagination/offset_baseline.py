@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
-from .pagination import AuditEvent
+from .models import AuditEvent
 
 
 def list_events(

@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import json
+from pathlib import Path
 import subprocess
 import sys
+
+import pytest
 
 from patchpilot.cli import main
 
@@ -15,13 +19,38 @@ def contract(command, *, allowed=None, protected=None):
         "verifier_commands": [command],
         "max_iterations": 2,
         "max_elapsed_seconds": 5,
+        "command_timeout_seconds": 1,
         "max_repeated_action": 2,
         "max_model_spend_usd": 0,
         "escalation_owner": "test-maintainer",
     }
 
 
-def test_verify_cli_writes_receipt_events_and_final_state(tmp_path, capsys) -> None:
+@pytest.mark.parametrize("git_initialized", [False, True], ids=["source-only", "git-unborn"])
+def test_verify_cli_writes_receipt_events_and_final_state(
+    tmp_path, capsys, monkeypatch, git_initialized
+) -> None:
+    work = tmp_path / "work"
+    work.mkdir()
+    lock_bytes = (Path(__file__).resolve().parents[1] / "uv.lock").read_bytes()
+    (work / "uv.lock").write_bytes(lock_bytes)
+    # Own the provenance context; never depend on the invoking checkout's Git state.
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.resolve()))
+    monkeypatch.chdir(work)
+    expected_dirty = None
+    if git_initialized:
+        _git(work, "init", "-q")  # No identity, commit, remote, or real-repository mutation.
+        status = _git(work, "status", "--porcelain=v1", "-z",
+                      "--untracked-files=all", "--", ".").stdout
+        assert status == b"?? uv.lock\0"
+        expected_dirty = hashlib.sha256(
+            status + b"\0path\0uv.lock\0content\0" + lock_bytes
+        ).hexdigest()
+    else:
+        assert subprocess.run(["git", "rev-parse", "--show-toplevel"],
+                              capture_output=True).returncode != 0
     contract_path = tmp_path / "contract.json"
     contract_path.write_text(json.dumps(contract([sys.executable, "-c", "print('green')"])))
     run_dir = tmp_path / "run"
@@ -35,11 +64,12 @@ def test_verify_cli_writes_receipt_events_and_final_state(tmp_path, capsys) -> N
     provenance = receipt["provenance"]
     assert provenance["contract_sha256"]
     assert provenance["dependency_lock"] == "uv.lock"
-    assert provenance["dependency_lock_sha256"]
-    assert provenance["dirty_state_sha256"]
-    assert provenance["git_head"]
-    assert provenance["git_tree"]
-    assert isinstance(provenance["git_dirty"], bool)
+    assert provenance["dependency_lock_sha256"] == hashlib.sha256(lock_bytes).hexdigest()
+    assert provenance["dirty_state_sha256"] == expected_dirty
+    # Neither a source distribution nor an unborn Git tree has a committed identity.
+    assert provenance["git_head"] is None
+    assert provenance["git_tree"] is None
+    assert provenance["git_dirty"] is git_initialized
     assert provenance["python_version"] == sys.version.split()[0]
     assert len((run_dir / "events.jsonl").read_text().splitlines()) == 3
 

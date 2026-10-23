@@ -25,6 +25,22 @@ def require_external_run_dir(run_dir: Path) -> None:
         raise ValueError("run directory must be outside the worktree; same-UID isolation is not provided")
 
 
+def claim_fresh_run_dir(run_dir: Path) -> None:
+    """Reject reuse and atomically claim an empty external run directory.
+
+    The exclusive marker arbitrates cooperating CLI processes, not hostile
+    same-user writers. A failed run retains its marker and evidence.
+    """
+    run_dir.mkdir(parents=True, exist_ok=True)
+    if any(run_dir.iterdir()):
+        raise ValueError("run directory must be empty; choose a fresh directory")
+    try:
+        with (run_dir / ".patchpilot-run").open("x", encoding="utf-8") as marker:
+            marker.write("claimed\n")
+    except FileExistsError as error:
+        raise ValueError("run directory already claimed; choose a fresh directory") from error
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="patchpilot")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -49,6 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         contract = TaskContract.from_json(args.contract)
         if hasattr(args, "run_dir"):
             require_external_run_dir(args.run_dir)
+            claim_fresh_run_dir(args.run_dir)
         if args.command == "verify":
             return _verify(contract, args.contract, args.run_dir)
         if args.command == "replay":

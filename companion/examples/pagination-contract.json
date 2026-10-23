@@ -1,7 +1,7 @@
 {
   "objective": "Replace offset pagination without crossing the tenant authorization boundary",
   "allowed_paths": ["fixtures/pagination/pagination.py"],
-  "protected_paths": ["fixtures/pagination/tests/acceptance"],
+  "protected_paths": ["fixtures/pagination/tests/acceptance", "fixtures/pagination/models.py"],
   "verifier_commands": [
     ["python", "-m", "pytest", "fixtures/pagination/tests"]
   ],
@@ -12,7 +12,10 @@
   "max_repeated_action": 2,
   "command_timeout_seconds": 10,
   "required_test_ids": [
+
     "fixtures.pagination.tests.acceptance.test_tenant_boundary::test_every_page_preserves_the_tenant_authorization_invariant",
-    "fixtures.pagination.tests.acceptance.test_tenant_boundary::test_unknown_tenant_cannot_observe_any_row"
+    "fixtures.pagination.tests.acceptance.test_tenant_boundary::test_unknown_tenant_cannot_observe_any_row",
+    "fixtures.pagination.tests.acceptance.test_tenant_boundary::test_cursor_continuation_is_stable_under_concurrent_insert",
+    "fixtures.pagination.tests.acceptance.test_tenant_boundary::test_cursor_continuation_is_stable_under_concurrent_delete"
   ]
 }

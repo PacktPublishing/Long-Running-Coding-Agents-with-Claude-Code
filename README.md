@@ -27,17 +27,17 @@ uv run --frozen pytest -ra
 uv run --frozen pytest --cov=patchpilot --cov-report=term-missing
 ```
 
-Validated on macOS 26.5.2 (Apple Silicon), CPython 3.11.15, uv 0.11.7, pytest 9.1.1: **206 tests passed; at least 94.88% statement coverage**. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
+October 23 review revision: validated on macOS, CPython 3.12.13: **234 tests passed; 95.37% statement coverage**. See [review acceptance evidence](review/2026-10-23-v1/README.md). The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
 
 ## Run the local exercises
 
 All following commands run from `companion/`. No API key, Claude subscription, model call or API spend is required. Initial dependency installation may download packages.
 
 ```bash
-# Chapters 1 and 3: active tenant-safe keyset pagination (2 passed).
+# Chapters 1 and 3: active tenant-safe keyset pagination (4 passed).
 uv run --frozen pytest -q fixtures/pagination/tests/acceptance
 
-# Deliberately unsafe offset baseline: EXPECTED exit 1, 2 failed tests.
+# Deliberately unsafe offset baseline: EXPECTED exit 1, 4 failed tests.
 PAGINATION_IMPLEMENTATION=offset-baseline \
   uv run --frozen pytest -q fixtures/pagination/tests/acceptance
 
@@ -73,7 +73,7 @@ Run expected-failure commands individually if your shell stops on nonzero status
 ## What the evidence establishes
 
 - **Replay is inert.** It records supplied actions and enforces bounds; it never executes the described tools. Trace completion is not proof of a repository repair.
-- **Verification runs local subprocesses.** The pagination contract requires both protected acceptance test identities in fresh JUnit evidence. A green process exit alone is not acceptance. The offset baseline is intentionally broken and must fail.
+- **Verification runs local subprocesses.** The pagination contract requires all four protected acceptance test identities (two authorization cases and two cursor-mutation cases) in fresh JUnit evidence. A green process exit alone is not acceptance. The offset baseline is intentionally broken and must fail.
 - **Context and memory are deterministic fixtures.** The compiler enforces supplied provenance labels, not source authentication. The memory firewall is in-memory admission/routing logic, not durable storage or authenticated approval infrastructure.
 - **The Chapter 3 proposal adapter is fixture-tested only.** `claude_adapter.py` is included because the chapter describes it, but tests substitute a fake CLI transport and then run real local fixture checks. No live Claude repair is claimed. Its optional live API path is explicit opt-in and is not invoked by these commands. The CLI budget flag and an operator acknowledgement are not independent billing containment.
 - **Receipts are integrity records, not a security sandbox.** Commands are shell-free argv arrays but remain executable programs. Inspect contracts before running them. External run directories and adjacent hashes do not prevent same-user tampering; stronger isolation and externally anchored authentication are separate integration work.

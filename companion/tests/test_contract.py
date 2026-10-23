@@ -16,6 +16,7 @@ def valid_contract() -> dict[str, object]:
         "verifier_commands": [["python", "-c", "print('ok')"]],
         "max_iterations": 3,
         "max_elapsed_seconds": 10,
+        "command_timeout_seconds": 1,
         "max_repeated_action": 2,
         "max_model_spend_usd": 0,
         "escalation_owner": "test-maintainer",

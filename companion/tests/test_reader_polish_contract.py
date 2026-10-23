@@ -93,7 +93,7 @@ def test_example_limits_and_required_identities():
     assert (policy.max_elapsed_seconds, policy.command_timeout_seconds) == (30, 10)
     assert policy.max_iterations == 4
     assert policy.max_model_spend_usd == 0
-    assert len(policy.required_test_ids) == 2
+    assert len(policy.required_test_ids) == 4
     with pytest.raises(ValueError, match='distinct'):
         replace(policy, required_test_ids=('duplicate', 'duplicate'))
 

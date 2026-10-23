@@ -18,7 +18,7 @@ class TaskContract:
     max_iterations: int
     max_elapsed_seconds: float
     max_repeated_action: int
-    command_timeout_seconds: float = 30.0
+    command_timeout_seconds: float = 10.0
     required_test_ids: tuple[str, ...] = ()
     max_model_spend_usd: float = 0.0
     escalation_owner: str = "repository-maintainer"
@@ -83,10 +83,14 @@ class TaskContract:
         frozen_commands = tuple(
             _command(command, index) for index, command in enumerate(commands)
         )
+        timeout = _positive_number(raw.get("command_timeout_seconds", 10), "command_timeout_seconds")
+        elapsed = _positive_number(raw["max_elapsed_seconds"], "max_elapsed_seconds")
+        if timeout >= elapsed:
+            raise ValueError("command_timeout_seconds must be less than max_elapsed_seconds")
         return cls(
             max_model_spend_usd=raw["max_model_spend_usd"],
             escalation_owner=raw["escalation_owner"],
-            command_timeout_seconds=_positive_number(raw.get("command_timeout_seconds", 30), "command_timeout_seconds"),
+            command_timeout_seconds=timeout,
             required_test_ids=_string_list(raw.get("required_test_ids", []), "required_test_ids"),
             objective=objective,
             allowed_paths=allowed,

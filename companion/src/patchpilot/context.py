@@ -35,6 +35,7 @@ class ContextItem:
     priority: int
     instruction_like: bool = False
     content_sha256: str = ""
+    required: bool = False
 
     def __post_init__(self) -> None:
         for name in ("id", "semantic_key", "content", "item_class", "scope"):
@@ -58,6 +59,8 @@ class ContextItem:
             raise ValueError("priority must be a non-negative integer")
         if type(self.instruction_like) is not bool:
             raise ValueError("instruction_like must be a bool")
+        if type(self.required) is not bool:
+            raise ValueError("required must be a bool")
 
     @property
     def digest(self) -> str:
@@ -79,6 +82,9 @@ class ContextDecision:
             "source_revision": self.item.source_revision or None,
             "digest": self.item.digest,
             "estimated_tokens": self.item.estimated_tokens,
+            "content_characters": len(self.item.content),
+            "counting_method": "caller-supplied-unvalidated",
+            "required": self.item.required,
         }
 
 
@@ -146,6 +152,14 @@ class ContextCompiler:
                 excluded.append(ContextDecision(item, f"superseded-by:{previous.id}", "excluded"))
 
         ordered = sorted(winners.values(), key=self._selection_order)
+        # Requirements never bypass admission or semantic deduplication.
+        missing = sorted(item.id for item in supplied if item.required
+                         and winners.get(item.semantic_key) is not item)
+        if missing:
+            raise ValueError("required-evidence-unavailable:" + ",".join(missing))
+        if sum(item.estimated_tokens for item in ordered if item.required) > budget:
+            raise ValueError("required-evidence-exceeds-budget")
+        ordered.sort(key=lambda item: not item.required)
         included: list[ContextDecision] = []
         used = 0
         for item in ordered:

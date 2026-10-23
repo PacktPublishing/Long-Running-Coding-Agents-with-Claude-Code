@@ -1,0 +1,61 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_every_page_preserves_the_tenant_authorization_invariant _________
+
+    def test_every_page_preserves_the_tenant_authorization_invariant() -> None:
+        first = list_events(ROWS, tenant_id="red", limit=2)
+        second = list_events(ROWS, tenant_id="red", after_id=first[-1].event_id, limit=2)
+    
+>       assert [event.message for event in first + second] == [
+            "red-one", "red-two", "red-three"
+        ]
+E       AssertionError: assert ['red-one', '...e-secret-two'] == ['red-one', '..., 'red-three']
+E         
+E         At index 1 diff: 'blue-secret' != 'red-two'
+E         Left contains one more item: 'blue-secret-two'
+E         Use -v to get more diff
+
+fixtures/pagination/tests/acceptance/test_tenant_boundary.py:28: AssertionError
+__________________ test_unknown_tenant_cannot_observe_any_row __________________
+
+    def test_unknown_tenant_cannot_observe_any_row() -> None:
+>       assert list_events(ROWS, tenant_id="green", limit=10) == []
+E       AssertionError: assert [AuditEvent(e...='red-three')] == []
+E         
+E         Left contains 5 more items, first extra item: AuditEvent(event_id=1, tenant_id='red', message='red-one')
+E         Use -v to get more diff
+
+fixtures/pagination/tests/acceptance/test_tenant_boundary.py:35: AssertionError
+__________ test_cursor_continuation_is_stable_under_concurrent_insert __________
+
+    def test_cursor_continuation_is_stable_under_concurrent_insert() -> None:
+        first = list_events(ROWS, tenant_id="red", limit=2)
+        changed = [AuditEvent(0, "red", "late-arrival"), *ROWS]
+        second = list_events(changed, tenant_id="red", after_id=first[-1].event_id, limit=2)
+>       assert [row.event_id for row in first + second] == [1, 3, 5]
+E       assert [1, 2, 2, 3] == [1, 3, 5]
+E         
+E         At index 1 diff: 2 != 3
+E         Left contains one more item: 3
+E         Use -v to get more diff
+
+fixtures/pagination/tests/acceptance/test_tenant_boundary.py:42: AssertionError
+__________ test_cursor_continuation_is_stable_under_concurrent_delete __________
+
+    def test_cursor_continuation_is_stable_under_concurrent_delete() -> None:
+        first = list_events(ROWS, tenant_id="red", limit=2)
+        changed = [row for row in ROWS if row.event_id != 1]
+        second = list_events(changed, tenant_id="red", after_id=first[-1].event_id, limit=2)
+>       assert [row.event_id for row in first + second] == [1, 3, 5]
+E       assert [1, 2, 4, 5] == [1, 3, 5]
+E         
+E         At index 1 diff: 2 != 3
+E         Left contains one more item: 5
+E         Use -v to get more diff
+
+fixtures/pagination/tests/acceptance/test_tenant_boundary.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED fixtures/pagination/tests/acceptance/test_tenant_boundary.py::test_every_page_preserves_the_tenant_authorization_invariant
+FAILED fixtures/pagination/tests/acceptance/test_tenant_boundary.py::test_unknown_tenant_cannot_observe_any_row
+FAILED fixtures/pagination/tests/acceptance/test_tenant_boundary.py::test_cursor_continuation_is_stable_under_concurrent_insert
+FAILED fixtures/pagination/tests/acceptance/test_tenant_boundary.py::test_cursor_continuation_is_stable_under_concurrent_delete

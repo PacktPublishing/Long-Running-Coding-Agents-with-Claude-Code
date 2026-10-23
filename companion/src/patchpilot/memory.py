@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from enum import StrEnum
 
-from .provenance import Authority, SourceTrust, provenance_rank
+from .provenance import Authority, SourceTrust, TRUST_ORDER, provenance_rank
 
 class MemoryKind(StrEnum):
     USER = "user"
@@ -53,6 +53,7 @@ class MemoryRecord:
     authority: Authority = Authority.ADVISORY
     purpose: MemoryPurpose = MemoryPurpose.FACT
     confirmed: bool = False
+    derived_from: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         for name in ("id", "semantic_key", "scope", "value", "source_uri", "source_revision"):
@@ -73,6 +74,12 @@ class MemoryRecord:
             raise ValueError("confirmed must be a bool")
         if not isinstance(self.evidence, tuple) or not isinstance(self.supersedes, tuple):
             raise ValueError("evidence and supersedes must be immutable tuples")
+        if not isinstance(self.derived_from, tuple) or any(
+            not isinstance(source, str) or not source.strip() for source in self.derived_from
+        ):
+            raise ValueError("derived_from must be an immutable tuple of non-empty IDs")
+        if self.id in self.derived_from or len(set(self.derived_from)) != len(self.derived_from):
+            raise ValueError("derived_from cannot contain self or duplicate IDs")
         if not self.evidence:
             raise ValueError("evidence must be non-empty")
         if any(not isinstance(value, str) or not value.strip() for value in self.evidence):
@@ -127,6 +134,14 @@ class MemoryFirewall:
             return Admission(None, "rejected", "discard", "secret-like-content")
         if record.id in self._records:
             raise ValueError(f"duplicate memory id: {record.id}")
+        # Ingestion must supply complete, authentic lineage. Unknown sources fail closed.
+        if any(source not in self._records for source in record.derived_from):
+            record = replace(record, trust=SourceTrust.UNTRUSTED)
+            return self._finish(record, "quarantined", "review", "unknown-derived-source")
+        if record.derived_from:
+            floor = min((record.trust, *(self._records[source].trust
+                                        for source in record.derived_from)), key=TRUST_ORDER.__getitem__)
+            record = replace(record, trust=floor)
         if record.observed_at > now:
             return self._finish(record, "rejected", "discard", "future-observation")
         if record.supersedes:
