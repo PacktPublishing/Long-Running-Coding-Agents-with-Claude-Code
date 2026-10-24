@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "loop_id": "patchpilot-pagination",
+  "evidence_class": "synthetic-worked-example",
+  "document": "adoption-backlog",
+  "tasks": [
+    {
+      "id": "D01",
+      "start_day": 1,
+      "end_day": 3,
+      "owner": "loop_owner",
+      "approver": "policy_owner",
+      "depends_on": [],
+      "title": "Assign people and accepted backups",
+      "acceptance": "Signed domain and decision-right assignments, including incident_backup; assignments confirmed only after actual acceptance and access checks",
+      "rollback_or_hold": "Hold all authoritative writes",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D02",
+      "start_day": 2,
+      "end_day": 5,
+      "owner": "policy_owner",
+      "approver": "release_owner",
+      "depends_on": [
+        "D01"
+      ],
+      "title": "Approve rehearsal charter",
+      "acceptance": "Reviewed scope, stop triggers and decision rights",
+      "rollback_or_hold": "Retain rehearsal-only authority",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D03",
+      "start_day": 4,
+      "end_day": 8,
+      "owner": "context_owner",
+      "approver": "loop_owner",
+      "depends_on": [
+        "D01"
+      ],
+      "title": "Inventory context and retention",
+      "acceptance": "Input provenance, classification and deletion owner recorded",
+      "rollback_or_hold": "Exclude unclassified inputs",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D04",
+      "start_day": 6,
+      "end_day": 10,
+      "owner": "verification_owner",
+      "approver": "release_owner",
+      "depends_on": [
+        "D02"
+      ],
+      "title": "Define baseline and measurement cohorts",
+      "acceptance": "Mandatory tenant tests and metric denominators reviewed",
+      "rollback_or_hold": "Do not publish aggregate success rates",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D05",
+      "start_day": 8,
+      "end_day": 14,
+      "owner": "tool_owner",
+      "approver": "incident_owner",
+      "depends_on": [
+        "D02",
+        "D03"
+      ],
+      "title": "Rehearse stop and reconciliation",
+      "acceptance": "Disposable canary stop plus outstanding-run inventory retained",
+      "rollback_or_hold": "Stop new admission and preserve uncertain work",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D06",
+      "start_day": 11,
+      "end_day": 17,
+      "owner": "implementation_owner",
+      "approver": "verification_owner",
+      "depends_on": [
+        "D04"
+      ],
+      "title": "Rehearse controller and graph paths separately",
+      "acceptance": "Positive and denied cases retain distinct evidence labels",
+      "rollback_or_hold": "Keep graph outside service worker",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D07",
+      "start_day": 15,
+      "end_day": 21,
+      "owner": "incident_owner",
+      "approver": "policy_owner",
+      "depends_on": [
+        "D05"
+      ],
+      "title": "Run owner-absence tabletop",
+      "acceptance": "With incident_owner absent, accepted incident_backup follows the documented stop procedure and leads reconciliation; policy_owner separately records the restart or HOLD decision. Retain actual colleague drill evidence, never validator output as human acceptance.",
+      "rollback_or_hold": "Hold if ownership or effects remain uncertain",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D08",
+      "start_day": 18,
+      "end_day": 24,
+      "owner": "tool_owner",
+      "approver": "release_owner",
+      "depends_on": [
+        "D05",
+        "D06"
+      ],
+      "title": "Design proposed service-to-graph integration",
+      "acceptance": "ADR names lifecycle, cancellation and crash-boundary tests; design only",
+      "rollback_or_hold": "No integration promotion",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D09",
+      "start_day": 22,
+      "end_day": 27,
+      "owner": "loop_owner",
+      "approver": "verification_owner",
+      "depends_on": [
+        "D04",
+        "D07"
+      ],
+      "title": "Populate pilot scorecard from actual evidence",
+      "acceptance": "Cohort counts, unknowns and costs trace to run records",
+      "rollback_or_hold": "Leave unmeasured fields null",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "D10",
+      "start_day": 28,
+      "end_day": 30,
+      "owner": "release_owner",
+      "approver": "policy_owner",
+      "depends_on": [
+        "D08",
+        "D09"
+      ],
+      "title": "Decide next bounded authorization",
+      "acceptance": "Recorded hold, retire or scope-specific decision with expiry",
+      "rollback_or_hold": "Default HOLD; calendar grants no authority",
+      "status": "planned",
+      "evidence": null
+    }
+  ]
+}

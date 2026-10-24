@@ -1,0 +1,101 @@
+[
+  {
+    "name": "environment",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "--with",
+      "claude-agent-sdk==0.2.163",
+      "python",
+      "-c",
+      "import sys,importlib.metadata as m;print(sys.version);print(\"SDK\",m.version(\"claude-agent-sdk\"))"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/revision/companion",
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "author-full",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "--with",
+      "claude-agent-sdk==0.2.163",
+      "pytest",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter14-17-review-v1/author-full.xml"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/revision/companion",
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "scoped",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "--with",
+      "claude-agent-sdk==0.2.163",
+      "pytest",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter14-17-review-v1/scoped.xml",
+      "tests/test_sdk_controller.py",
+      "tests/test_operational_service.py",
+      "tests/test_repair_graph.py"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/revision/companion",
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "scoped-optimized",
+    "argv": [
+      "uv",
+      "run",
+      "--frozen",
+      "--with",
+      "claude-agent-sdk==0.2.163",
+      "python",
+      "-O",
+      "-m",
+      "pytest",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter14-17-review-v1/scoped-optimized.xml",
+      "tests/test_sdk_controller.py",
+      "tests/test_operational_service.py",
+      "tests/test_repair_graph.py"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/revision/companion",
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "exercise-14-0",
+    "argv": [
+      "bash",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter14-17-review-v1/exercise-14-0.sh"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/revision/companion",
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "exercise-14-3",
+    "argv": [
+      "bash",
+      "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter14-17-review-v1/exercise-14-3.sh"
+    ],
+    "cwd": "/Volumes/SANDISK SSD/Thomas/Hermes/workspace/loop-review-20261023/revision/companion",
+    "exit": 2,
+    "expected_exit": 0
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "status": "verification_failed",
+  "reason": "process_failed",
+  "state": {
+    "session_id": "synthetic-session",
+    "event_count": 2,
+    "dispatched": 1,
+    "candidate_sha256": "f4ca7917af36494781f50398d1f72bed2edef01932e7838cbde9f0c13184a178",
+    "receipt_sha256": [
+      "af85d5fab82ea48a73dfcfb258a05ee294237adda75fe8480b28ce662fd07898"
+    ]
+  },
+  "evidence_kind": "offline-client-double"
+}

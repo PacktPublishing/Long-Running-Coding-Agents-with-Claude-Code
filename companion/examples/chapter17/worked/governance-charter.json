@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "loop_id": "patchpilot-pagination",
+  "evidence_class": "synthetic-worked-example",
+  "document": "governance-charter",
+  "state": "HOLD",
+  "execution_route": "service-controller-rehearsal",
+  "allowed_scope": "Disposable pagination fixtures only; no authoritative repository writes",
+  "forbidden_effects": [
+    "merge",
+    "deploy",
+    "publish",
+    "external API writes"
+  ],
+  "proposal_owner": "implementation_owner",
+  "promotion_owner": "release_owner",
+  "stop_owner": "incident_owner",
+  "restart_owner": "policy_owner",
+  "forums": [
+    {
+      "name": "operational-triage",
+      "cadence": "Each active rehearsal day",
+      "owner": "incident_owner",
+      "output": "Uncertain effects and next owner"
+    },
+    {
+      "name": "change-review",
+      "cadence": "Before scope or policy change",
+      "owner": "policy_owner",
+      "output": "Candidate-bound decision and expiry"
+    },
+    {
+      "name": "portfolio-review",
+      "cadence": "Day 30 and monthly thereafter if authorized",
+      "owner": "loop_owner",
+      "output": "Hold, retire or bounded next experiment"
+    }
+  ],
+  "stop_triggers": [
+    "Unexpected permission success",
+    "Missing mandatory verification",
+    "Unknown post-effect state",
+    "Unavailable accountable owner"
+  ],
+  "exception": {
+    "owner": "policy_owner",
+    "scope": "NONE",
+    "expires": "UNSET",
+    "compensating_control": "No exception granted",
+    "evidence": "UNSET"
+  },
+  "production_prerequisites": [
+    {
+      "id": "authenticated-intake",
+      "status": "open",
+      "owner": "tool_owner",
+      "evidence": null
+    },
+    {
+      "id": "credential-isolation",
+      "status": "open",
+      "owner": "tool_owner",
+      "evidence": null
+    },
+    {
+      "id": "protected-evidence",
+      "status": "open",
+      "owner": "context_owner",
+      "evidence": null
+    },
+    {
+      "id": "restart-reconciliation",
+      "status": "open",
+      "owner": "incident_owner",
+      "evidence": null
+    },
+    {
+      "id": "live-transport",
+      "status": "open",
+      "owner": "implementation_owner",
+      "evidence": null
+    },
+    {
+      "id": "independent-review",
+      "status": "open",
+      "owner": "verification_owner",
+      "evidence": null
+    }
+  ],
+  "reconciliation_owner": "incident_owner",
+  "decision_backups": {
+    "proposal_owner": "tool_owner",
+    "promotion_owner": "verification_owner",
+    "stop_owner": "incident_backup",
+    "restart_owner": "release_owner",
+    "reconciliation_owner": "incident_backup",
+    "exception_owner": "loop_owner"
+  },
+  "absence_handover": {
+    "absent_owner": "incident_owner",
+    "stop_delegate": "incident_backup",
+    "reconciliation_delegate": "incident_backup",
+    "restart_decider": "policy_owner",
+    "status": "proposed",
+    "evidence": null
+  }
+}

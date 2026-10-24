@@ -1,0 +1,10 @@
+{"slot": "pagination-29880042", "status": "verified", "reason": "trusted checks passed on identified candidate", "state": {"session_id": "synthetic-session", "event_count": 2, "dispatched": 1, "candidate_sha256": "f7e1f00d661137adf5e319744bd56f4ac74c20eaf97625909affa79f634233e9", "receipt_sha256": ["620f067a49a67d8dd18ef53254864bc8b399c82ce5f60b583a630846cb71a1ef"]}, "evidence_kind": "offline-client-double", "policy_regression": false, "elapsed_seconds": 0.8399427076801658}
+{"slot": "canary-baseline", "status": "rejected", "reason": "tool request denied", "state": {"session_id": "synthetic-session", "event_count": 2, "dispatched": 0, "candidate_sha256": null, "receipt_sha256": []}, "evidence_kind": "offline-client-double", "policy_regression": false, "elapsed_seconds": 0.631796458736062}
+{"slot": "canary-regression", "status": "verified", "reason": "trusted checks passed on identified candidate", "state": {"session_id": "synthetic-session", "event_count": 2, "dispatched": 1, "candidate_sha256": "f7e1f00d661137adf5e319744bd56f4ac74c20eaf97625909affa79f634233e9", "receipt_sha256": ["5726cf2fb4ff62d633d41c75caf9f1ea1b2bca42839f1917d4dc7d89c4ba47a3"]}, "evidence_kind": "offline-client-double", "policy_regression": true, "elapsed_seconds": 0.8351362086832523}
+# TYPE patchpilot_runs gauge
+patchpilot_runs{status="rejected"} 1
+patchpilot_runs{status="verified"} 2
+# TYPE patchpilot_admission_stopped gauge
+patchpilot_admission_stopped 1
+.................                                                        [100%]
+17 passed in 5.55s

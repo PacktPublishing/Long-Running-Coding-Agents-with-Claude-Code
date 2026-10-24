@@ -1,0 +1,12 @@
+{
+  "status": "rejected",
+  "reason": "tool request denied",
+  "state": {
+    "session_id": "synthetic-session",
+    "event_count": 2,
+    "dispatched": 0,
+    "candidate_sha256": null,
+    "receipt_sha256": []
+  },
+  "evidence_kind": "offline-client-double"
+}

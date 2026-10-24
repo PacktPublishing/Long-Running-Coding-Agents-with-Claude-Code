@@ -1,0 +1,22 @@
+[
+  "src/patchpilot/sdk_controller.py",
+  "src/patchpilot/sdk_service.py",
+  "src/patchpilot/operational_service.py",
+  "src/patchpilot/repair_graph.py",
+  "tests/test_sdk_controller.py",
+  "tests/test_operational_service.py",
+  "tests/test_repair_graph.py",
+  "tests/test_operational_corrections.py",
+  "examples/chapter17/README.md",
+  "examples/chapter17/templates/adoption-backlog.json",
+  "examples/chapter17/templates/governance-charter.json",
+  "examples/chapter17/templates/ownership-map.json",
+  "examples/chapter17/templates/portfolio-scorecard.json",
+  "examples/chapter17/test_corrections.py",
+  "examples/chapter17/test_validate.py",
+  "examples/chapter17/validate.py",
+  "examples/chapter17/worked/adoption-backlog.json",
+  "examples/chapter17/worked/governance-charter.json",
+  "examples/chapter17/worked/ownership-map.json",
+  "examples/chapter17/worked/portfolio-scorecard.json"
+]

@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "loop_id": "unassigned-loop",
+  "evidence_class": "template",
+  "document": "ownership-map",
+  "assignments_confirmed": false,
+  "roles": [
+    {
+      "id": "loop_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "context_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "implementation_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "tool_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "verification_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "memory_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "policy_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "incident_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "release_owner",
+      "assignment": "UNASSIGNED"
+    },
+    {
+      "id": "incident_backup",
+      "assignment": "UNASSIGNED"
+    }
+  ],
+  "domains": [
+    {
+      "domain": "goals",
+      "accountable": "loop_owner",
+      "responsible": "loop_owner",
+      "backup": "policy_owner",
+      "decision": "Define tenant isolation outcome and permitted repair scope"
+    },
+    {
+      "domain": "context",
+      "accountable": "context_owner",
+      "responsible": "context_owner",
+      "backup": "loop_owner",
+      "decision": "Approve task input provenance and freshness"
+    },
+    {
+      "domain": "tools",
+      "accountable": "tool_owner",
+      "responsible": "tool_owner",
+      "backup": "loop_owner",
+      "decision": "Approve allowed effects and credential scope"
+    },
+    {
+      "domain": "verifiers",
+      "accountable": "verification_owner",
+      "responsible": "verification_owner",
+      "backup": "loop_owner",
+      "decision": "Approve required test identities and receipt interpretation"
+    },
+    {
+      "domain": "memory",
+      "accountable": "memory_owner",
+      "responsible": "memory_owner",
+      "backup": "loop_owner",
+      "decision": "Promote evidence-backed reusable guidance and retire stale entries"
+    },
+    {
+      "domain": "policy",
+      "accountable": "policy_owner",
+      "responsible": "policy_owner",
+      "backup": "loop_owner",
+      "decision": "Approve authority rules and bounded exceptions"
+    }
+  ]
+}

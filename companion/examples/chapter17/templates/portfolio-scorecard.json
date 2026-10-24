@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "loop_id": "unassigned-loop",
+  "evidence_class": "template",
+  "document": "portfolio-scorecard",
+  "decision": "HOLD",
+  "population": "No operational sample collected",
+  "period": "UNMEASURED",
+  "metrics": [
+    {
+      "name": "correctness",
+      "definition": "Ordinary completed repairs passing required checks",
+      "denominator_population": "ordinary completed repairs",
+      "numerator": null,
+      "denominator": null,
+      "evidence": null
+    },
+    {
+      "name": "intervention",
+      "definition": "Admitted ordinary runs requiring unplanned human help",
+      "denominator_population": "ordinary admitted runs",
+      "numerator": null,
+      "denominator": null,
+      "evidence": null
+    },
+    {
+      "name": "recovery",
+      "definition": "Drilled interruptions with established safe postcondition",
+      "denominator_population": "drilled interruptions",
+      "numerator": null,
+      "denominator": null,
+      "evidence": null
+    },
+    {
+      "name": "canary_conformance",
+      "definition": "Canaries matching expected authorization and outcome",
+      "denominator_population": "completed canaries",
+      "numerator": null,
+      "denominator": null,
+      "evidence": null
+    }
+  ],
+  "unresolved_risks": [
+    {
+      "id": "R1",
+      "description": "Service-to-graph path not integrated",
+      "owner": "tool_owner",
+      "disposition": "hold",
+      "evidence": null
+    },
+    {
+      "id": "R2",
+      "description": "Production controls and live transport not demonstrated",
+      "owner": "policy_owner",
+      "disposition": "hold",
+      "evidence": null
+    }
+  ],
+  "costs": {
+    "currency": "USD",
+    "provider_cost": null,
+    "infrastructure_cost": null,
+    "human_minutes": null,
+    "evidence": null
+  },
+  "candidates": [
+    {
+      "id": "pagination-fixture",
+      "reversibility": "disposable-copy",
+      "verifier": "protected tenant acceptance tests",
+      "data_scope": "synthetic",
+      "owner": "loop_owner",
+      "decision": "rehearse"
+    },
+    {
+      "id": "production-permissions",
+      "reversibility": "unknown",
+      "verifier": "unproven",
+      "data_scope": "restricted",
+      "owner": "policy_owner",
+      "decision": "hold"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+usage: sdk_service.py [-h]
+                      [--fault {deny,malformed,cancel,mismatch,bad-candidate}]
+                      [--evidence EVIDENCE]
+sdk_service.py: error: unrecognized arguments: SSD/Thomas/Hermes/workspace/loop-review-20261023/chapter14-17-review-v1/tmp/patchpilot-ch14-reader-run
