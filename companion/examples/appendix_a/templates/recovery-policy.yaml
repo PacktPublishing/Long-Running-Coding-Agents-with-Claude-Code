@@ -1,0 +1,11 @@
+artifact_type: recovery-policy
+design_only: true
+inputs:
+  outcomes: '<REPLACE: outcomes>'
+  cap: '<REPLACE: cap>'
+  call_cap: '<REPLACE: call_cap>'
+  max_attempts: '<REPLACE: max_attempts>'
+review:
+  consumer: <NAME ACTUAL CONSUMER>
+  authority: '<PENDING: NAME DECISION OWNER>'
+  failure_case: <NAME EXPECTED REFUSAL>

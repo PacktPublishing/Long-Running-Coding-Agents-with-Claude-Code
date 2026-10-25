@@ -1,0 +1,9 @@
+artifact_type: graph-definition
+design_only: true
+inputs:
+  edges: '<REPLACE: edges>'
+  seconds: '<REPLACE: seconds>'
+review:
+  consumer: <NAME ACTUAL CONSUMER>
+  authority: '<PENDING: NAME DECISION OWNER>'
+  failure_case: <NAME EXPECTED REFUSAL>

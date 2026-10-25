@@ -1,0 +1,14 @@
+artifact_type: recovery-policy
+design_only: true
+synthetic: true
+inputs:
+  outcomes:
+  - transient-no-effect
+  - ok
+  cap: 12
+  call_cap: 3
+  max_attempts: 3
+review:
+  units: synthetic
+  unknown_effect: retain reservation; reconcile and escalate
+  owner: repository-maintainer; notification not implemented

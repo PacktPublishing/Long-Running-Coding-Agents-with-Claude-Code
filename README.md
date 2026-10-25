@@ -48,11 +48,17 @@ Requirements: Git, Python **3.11+**, and [uv](https://docs.astral.sh/uv/). Clone
 git clone https://github.com/PacktPublishing/Loop-Engineering-with-Claude-Code.git
 cd Loop-Engineering-with-Claude-Code/companion
 uv sync --frozen --dev
-uv run --frozen pytest -ra
-uv run --frozen pytest --cov=patchpilot --cov-report=term-missing
+RUNS=$(mktemp -d "${TMPDIR:-/tmp}/patchpilot.XXXXXX")
+PYTHONPATH=src uv run --frozen --with pyyaml==6.0.3 \
+  --with claude-agent-sdk==0.2.163 \
+  python -m pytest --cov=patchpilot --cov-fail-under=90 \
+  --cov-report=term-missing --cov-report=json:"$RUNS/coverage.json" \
+  --junitxml="$RUNS/tests.xml"
 ```
 
 Chapter 5 review revision: validated on macOS, CPython 3.12.13: **265 tests passed; 95.58% statement coverage**. See [Chapter 5 acceptance evidence](review/2026-10-23-ch05-v2/README.md). The earlier [Chapters 1–4 receipt](review/2026-10-23-v1/README.md) remains unchanged. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
+
+The full-coverage command adds PyYAML and the Claude SDK to uv's temporary environment; the development group alone does not install them. Use `python -m pytest` so tests run in that environment. The SDK tests use local fixtures and need no model credentials. Initial installation needs network access or a populated uv cache. JUnit and coverage JSON are written to `$RUNS`; the 90% threshold and all tests remain enabled.
 
 ## Run the local exercises
 

@@ -1,0 +1,26 @@
+artifact_type: graph-definition
+design_only: true
+synthetic: true
+inputs:
+  edges:
+    diagnosis:
+    - approval
+    - recovery
+    approval:
+    - implementation
+    - recovery
+    implementation:
+    - verification
+    - recovery
+    verification:
+    - terminal
+    - recovery
+    recovery:
+    - terminal
+    terminal: []
+  seconds: 30
+review:
+  consumer: RepairGraph Python implementation; no YAML loader
+  approval: supplied by trusted fixture only
+  join: all configured receipts must pass
+  recovery: retain state; no replay

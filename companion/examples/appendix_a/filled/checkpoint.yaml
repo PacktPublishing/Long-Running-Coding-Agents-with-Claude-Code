@@ -1,0 +1,21 @@
+artifact_type: checkpoint
+design_only: true
+synthetic: true
+inputs:
+  operation: synthetic-replacement-a
+  contract: synthetic-pagination-a
+  before: 'before
+
+    '
+  after: 'after
+
+    '
+review:
+  target: pagination.py in disposable directory
+  ledger_fields:
+  - id
+  - contract
+  - pre
+  - post
+  - status
+  authorization: none; host owns inputs

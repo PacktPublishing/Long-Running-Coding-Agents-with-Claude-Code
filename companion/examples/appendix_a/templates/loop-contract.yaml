@@ -1,0 +1,18 @@
+artifact_type: loop-contract
+design_only: true
+inputs:
+  objective: '<REPLACE: objective>'
+  allowed_paths: '<REPLACE: allowed_paths>'
+  protected_paths: '<REPLACE: protected_paths>'
+  verifier_commands: '<REPLACE: verifier_commands>'
+  max_iterations: '<REPLACE: max_iterations>'
+  max_elapsed_seconds: '<REPLACE: max_elapsed_seconds>'
+  max_model_spend_usd: '<REPLACE: max_model_spend_usd>'
+  escalation_owner: '<REPLACE: escalation_owner>'
+  max_repeated_action: '<REPLACE: max_repeated_action>'
+  command_timeout_seconds: '<REPLACE: command_timeout_seconds>'
+  required_test_ids: '<REPLACE: required_test_ids>'
+review:
+  consumer: <NAME ACTUAL CONSUMER>
+  authority: '<PENDING: NAME DECISION OWNER>'
+  failure_case: <NAME EXPECTED REFUSAL>

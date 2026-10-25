@@ -1,0 +1,9 @@
+artifact_type: evidence-bundle
+design_only: true
+inputs:
+  candidate_locator: '<REPLACE: candidate_locator>'
+  receipt_locators: '<REPLACE: receipt_locators>'
+review:
+  consumer: <NAME ACTUAL CONSUMER>
+  authority: '<PENDING: NAME DECISION OWNER>'
+  failure_case: <NAME EXPECTED REFUSAL>

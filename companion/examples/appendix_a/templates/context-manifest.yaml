@@ -1,0 +1,11 @@
+artifact_type: context-manifest
+design_only: true
+inputs:
+  budget: '<REPLACE: budget>'
+  scope: '<REPLACE: scope>'
+  now: '<REPLACE: now>'
+  item: '<REPLACE: item>'
+review:
+  consumer: <NAME ACTUAL CONSUMER>
+  authority: '<PENDING: NAME DECISION OWNER>'
+  failure_case: <NAME EXPECTED REFUSAL>

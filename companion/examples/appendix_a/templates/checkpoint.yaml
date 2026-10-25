@@ -1,0 +1,11 @@
+artifact_type: checkpoint
+design_only: true
+inputs:
+  operation: '<REPLACE: operation>'
+  contract: '<REPLACE: contract>'
+  before: '<REPLACE: before>'
+  after: '<REPLACE: after>'
+review:
+  consumer: <NAME ACTUAL CONSUMER>
+  authority: '<PENDING: NAME DECISION OWNER>'
+  failure_case: <NAME EXPECTED REFUSAL>

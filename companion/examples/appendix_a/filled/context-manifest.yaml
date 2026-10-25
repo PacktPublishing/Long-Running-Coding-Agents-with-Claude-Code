@@ -1,0 +1,25 @@
+artifact_type: context-manifest
+design_only: true
+synthetic: true
+inputs:
+  budget: 100
+  scope: pagination
+  now: '2026-01-01T00:00:00+00:00'
+  item:
+    id: synthetic-tenant-rule
+    semantic_key: tenant-boundary
+    content: Every page must preserve tenant isolation.
+    item_class: constraint
+    source_uri: fixture://pagination/tenant-rule
+    source_revision: synthetic-v1
+    observed_at: '2026-01-01T00:00:00+00:00'
+    freshness_ttl_seconds: 60
+    scope: pagination
+    trust: repository-controlled
+    authority: 1
+    estimated_tokens: 12
+    priority: 1
+    instruction_like: false
+review:
+  consumer: ContextCompiler.compile
+  authorization: none; selection only
