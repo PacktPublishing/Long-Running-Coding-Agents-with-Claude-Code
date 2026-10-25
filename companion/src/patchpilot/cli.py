@@ -143,8 +143,9 @@ def _check_diff(contract: TaskContract, base: str) -> int:
         print(f"patchpilot: git diff failed: {message}", file=sys.stderr)
         return 2
     prefix = prefix_result.stdout.decode("utf-8", errors="surrogateescape").strip()
+    # Treat renames as deletion/addition so policy checks both endpoints.
     completed = subprocess.run(
-        ["git", "diff", "--name-only", "-z", base, "--"],
+        ["git", "diff", "--no-renames", "--name-only", "-z", base, "--"],
         capture_output=True, check=False, shell=False,
     )
     if completed.returncode != 0:
