@@ -1,9 +1,0 @@
-warning: `VIRTUAL_ENV=/Users/thomasdevos/.hermes/hermes-agent/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
-completed: actions_exhausted after 1 iteration(s)
-complete exit=0
-warning: `VIRTUAL_ENV=/Users/thomasdevos/.hermes/hermes-agent/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
-stopped: max_repeated_action after 2 iteration(s)
-repeated exit=1
-warning: `VIRTUAL_ENV=/Users/thomasdevos/.hermes/hermes-agent/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
-stopped: max_iterations after 4 iteration(s)
-too-long exit=1
