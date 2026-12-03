@@ -12,6 +12,11 @@ dependencies = []
 [project.scripts]
 patchpilot = "patchpilot.cli:main"
 
+[project.optional-dependencies]
+sdk = [
+    "claude-agent-sdk==0.2.163",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.0",

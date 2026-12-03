@@ -1,0 +1,25 @@
+warning: `VIRTUAL_ENV=/Users/thomasdevos/.hermes/hermes-agent/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+........................................................................ [ 52%]
+................................................................         [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.15-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+src/patchpilot/__init__.py             2      0   100%
+src/patchpilot/__main__.py             2      2     0%   1-3
+src/patchpilot/circuit.py             22      0   100%
+src/patchpilot/claude_adapter.py      81      4    95%   77, 96, 99, 113
+src/patchpilot/cli.py                112      8    93%   79, 121-123, 142-144, 168
+src/patchpilot/context.py            147     10    93%   61, 64, 68, 72, 76, 116, 136, 138, 140, 164
+src/patchpilot/contract.py            71      4    94%   30, 52, 80, 121
+src/patchpilot/events.py              21      0   100%
+src/patchpilot/memory.py             191     12    94%   64, 76, 114, 121, 169, 171, 173, 175-177, 187, 197
+src/patchpilot/policy.py              30      0   100%
+src/patchpilot/replay.py              56      2    96%   68, 74
+src/patchpilot/verifier.py           135      6    96%   44, 54, 96, 105, 123, 128
+----------------------------------------------------------------
+TOTAL                                870     48    94%
+Coverage JSON written to file receipts/rtf-review1/coverage-final.json
+Required test coverage of 90.0% reached. Total coverage: 94.48%
+136 passed in 1.75s

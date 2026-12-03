@@ -15,7 +15,7 @@ def main():
     output = args.output.resolve()
     if output.is_relative_to(root):
         parser.error('--output must be outside companion/')
-    output.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=False)
     retriever = Retriever(root, load_map(root / 'fixtures/retrieval/map.json'))
     result = retriever.run(seed=['implementation', 'acceptance', 'issue'],
                            required=['implementation', 'acceptance', 'dependency'],

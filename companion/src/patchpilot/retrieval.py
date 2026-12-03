@@ -18,6 +18,22 @@ from .context import CompiledContext, ContextCompiler, ContextDecision, ContextI
 from .provenance import Authority, SourceTrust
 
 
+MAX_SOURCE_BYTES = 1024 * 1024
+MAX_LINE_BYTES = 8192
+MAX_EXCERPT_BYTES = 16384
+MAX_PACKAGE_BYTES = 65536
+
+
+def bounded_bytes(path: Path) -> bytes:
+    with path.open('rb') as stream:
+        data = stream.read(MAX_SOURCE_BYTES + 1)
+    if len(data) > MAX_SOURCE_BYTES:
+        raise ValueError('source-byte-limit')
+    if any(len(line) > MAX_LINE_BYTES for line in data.splitlines()):
+        raise ValueError('line-byte-limit')
+    return data
+
+
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -46,10 +62,13 @@ def read_spill(root: Path, reference: dict, *, start: int = 1, stop: int = 12) -
         raise ValueError('missing-or-invalid-spill-digest')
     if type(start) is not int or type(stop) is not int or start < 1 or stop < start or stop-start >= 200:
         raise ValueError('invalid-line-range')
-    data = confined(root, reference['path']).read_bytes()
+    data = bounded_bytes(confined(root, reference['path']))
     if digest(data) != expected:
         raise ValueError('spill-digest-mismatch')
-    return '\n'.join(data.decode('utf-8').splitlines()[start-1:stop])
+    excerpt = '\n'.join(data.decode('utf-8').splitlines()[start-1:stop])
+    if len(excerpt.encode()) > MAX_EXCERPT_BYTES:
+        raise ValueError('excerpt-byte-limit')
+    return excerpt
 
 
 class Retriever:
@@ -72,6 +91,8 @@ class Retriever:
             raise ValueError('duplicate-request')
         if type(budget) is not int or budget <= 0:
             raise ValueError('invalid-budget')
+        # The byte-derived unit cost bounds the sum of selected excerpt bytes.
+        budget = min(budget, MAX_PACKAGE_BYTES // 4)
         now = now or datetime.now(timezone.utc)
         spill_root.mkdir(parents=True, exist_ok=True)
         if spill_root.is_symlink():
@@ -103,7 +124,7 @@ class Retriever:
                 excluded.append({'id': identifier, 'reason': 'untrusted-source'})
                 return
             try:
-                data = confined(self.root, entry['path']).read_bytes()
+                data = bounded_bytes(confined(self.root, entry['path']))
             except (OSError, ValueError):
                 excluded.append({'id': identifier, 'reason': 'source-unavailable-or-unsafe'})
                 return
@@ -118,6 +139,13 @@ class Retriever:
                 excluded.append({'id': identifier, 'reason': 'source-digest-mismatch'})
                 return
             text = cached[1] if cached and cached[0] == actual else data.decode('utf-8')
+            stop = entry.get('excerpt_lines', 12)
+            if type(stop) is not int or not 1 <= stop <= 200:
+                raise ValueError('invalid-excerpt-lines')
+            excerpt = '\n'.join(text.splitlines()[:stop])
+            if len(excerpt.encode()) > MAX_EXCERPT_BYTES:
+                excluded.append({'id': identifier, 'reason': 'excerpt-byte-limit'})
+                return
             self.cache[identifier] = (actual, text)
             spill_path = spill_root / (actual + '.txt')
             if spill_path.is_symlink():
@@ -125,7 +153,7 @@ class Retriever:
             # Never truncate an existing inode: it may have outside hard links.
             # Same-directory exclusive creation + replace publishes a fresh inode.
             # Roots/ancestors must remain trusted and stable; this is not a
-            # dirfd-based defence against hostile concurrent directory replacement.
+            # dirfd-based defense against hostile concurrent directory replacement.
             fd, temporary = tempfile.mkstemp(prefix='.spill-', dir=spill_root)
             try:
                 with os.fdopen(fd, 'wb') as stream:
@@ -135,7 +163,6 @@ class Retriever:
                 Path(temporary).unlink(missing_ok=True)
             reference = {'path': spill_path.name, 'sha256': actual}
             # Extractive, bounded prefix, not a generated summary.
-            excerpt = '\n'.join(text.splitlines()[:entry.get('excerpt_lines', 12)])
             lexical = len(set(query.lower().split()) & set(text.lower().split()))
             semantic = int('pagination' in query.lower() and 'cursor' in entry.get('tags', []))
             structural = int(reason == 'required-id-gap')
@@ -147,7 +174,7 @@ class Retriever:
                 source_revision=entry['revision'], observed_at=now,
                 freshness_ttl_seconds=60, scope='pagination',
                 trust=SourceTrust.REPOSITORY, authority=Authority.PRIMARY,
-                estimated_tokens=max(1, len(excerpt.split())), priority=priority,
+                estimated_tokens=max(1, len(excerpt.split()), (len(excerpt.encode()) + 3) // 4), priority=priority,
                 required=identifier in required,
                 content_sha256=digest(excerpt.encode()))
             items[identifier] = item
@@ -161,7 +188,7 @@ class Retriever:
             acquire(identifier, 'narrow-map-seed')
         initial = sorted(items)
         missing_initial = sorted(set(required) - set(items))
-        # Only admitted original seeds may authorise second-stage reads.
+        # Only admitted original seeds may authorize second-stage reads.
         allowed_edges = {d for s in initial for d in self.entries[s].get('dependencies', [])}
         expansion = sorted(set(missing_initial) & allowed_edges)
         for identifier in expansion:
@@ -194,7 +221,7 @@ class Retriever:
                         'waste': {'numerator': len(selected)-hits, 'denominator': len(selected)},
                         'staleness': {'numerator': stale, 'denominator': checks},
                         'estimated_input_units': compiled.selected_tokens,
-                        'cost_method': 'whitespace units, not provider tokens'},
+                        'cost_method': 'max(whitespace units, ceil(UTF-8 bytes / 4)), not provider tokens'},
         }
 
 

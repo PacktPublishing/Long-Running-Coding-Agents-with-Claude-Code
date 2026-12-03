@@ -1,0 +1,19 @@
+{
+  "objective": "Replace offset pagination without crossing the tenant authorization boundary",
+  "provenance": {
+    "contract_sha256": "6dc5a6c15f41b7cda92910fc346459fce02dfd41939dc91c7925d43b861bc0ac",
+    "dependency_lock": "uv.lock",
+    "dependency_lock_sha256": "8de6633d2cf40c29dce3c8057bb1235b82a9d3176219b7b1398d004edb1b5f00",
+    "dirty_state_sha256": "9162223eff8c355b6c7fbc75ebd4c16c179458302b9491cc325539bc4837a737",
+    "git_dirty": true,
+    "git_head": "4f9746ce5c3a961acb326843238664ce92596b39",
+    "git_tree": "92c0decd25d48f0fbe2d9570803a0cbc20853cac",
+    "python_version": "3.11.15"
+  },
+  "receipt_sha256": [
+    "c3bee19ab28cc211b872aca384b00da0b9c86bfb61d4bc010b9e5c809ccaf6e3"
+  ],
+  "status": "verified",
+  "verifiers_completed": 1,
+  "verifiers_expected": 1
+}

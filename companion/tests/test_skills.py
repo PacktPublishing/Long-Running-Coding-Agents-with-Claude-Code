@@ -164,5 +164,36 @@ def test_packages_remain_manual_and_without_tool_grants():
         assert "disable-model-invocation: true" in text
         assert "allowed-tools:" not in text
         assert "context: fork" not in text
-        assert "1.0.0" in text
+        assert f"Package version: {getattr(module, 'PACKAGE_VERSION', module.VERSION)}." in text
+        assert f"Input/output schema version: {module.VERSION}." in text
         assert (module.ROOT / "references/contract.md").is_file()
+
+
+def test_verifier_semantic_version_is_separate_from_field_schema():
+    assert V.PACKAGE_VERSION == "2.0.0"
+    assert V.VERSION == D.VERSION == "1.0.0"
+    report = V.verify(GOOD)
+    assert report["schema_version"] == "1.0.0"
+    assert report["package_version"] == "2.0.0"
+    with pytest.raises(ValueError, match="unsupported-version"):
+        V.verify(dict(GOOD, schema_version="9.0.0"))
+
+
+def test_printed_digest_exercise_checks_rejection_and_test_outcomes(tmp_path):
+    import re
+    if not (ROOT.parent / "manuscript").is_dir():
+        pytest.skip("manuscript is not in this repository")
+    chapter = next((ROOT.parent / "manuscript").glob("chapter-07-*.md")).read_text()
+    code = re.search(r"uv run --frozen python - <<'PY'\n(.*?)\nPY", chapter, re.S)[1]
+    result = subprocess.run([sys.executable, "-c", code], cwd=ROOT,
+                            capture_output=True, text=True, timeout=10)
+    assert result.returncode == 0, result.stderr
+    # Inject a blocked report with the expected exit and digest. The exercise
+    # must distinguish it from a completed behavioral rejection.
+    fake = code.replace('report = json.loads(result.stdout)',
+        'report = json.loads(result.stdout)\n        if name == "changed":\n'
+        '            report["status"] = "blocked"')
+    refused = subprocess.run([sys.executable, "-c", fake], cwd=ROOT,
+                             capture_output=True, text=True, timeout=10)
+    assert refused.returncode != 0
+    assert "candidate binding check failed" in refused.stderr

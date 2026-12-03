@@ -1,0 +1,8 @@
+uv run pytest -ra
+uv run patchpilot verify --contract examples/pagination-contract.json --run-dir receipts/initial-core/verify-run
+uv run patchpilot replay --contract examples/pagination-contract.json --actions examples/actions-complete.jsonl --run-dir /tmp/patchpilot-complete
+uv run patchpilot replay --contract examples/pagination-contract.json --actions examples/actions-repeated.jsonl --run-dir /tmp/patchpilot-repeated  # expected exit 1
+uv run patchpilot replay --contract examples/pagination-contract.json --actions examples/actions-too-long.jsonl --run-dir /tmp/patchpilot-iterations  # expected exit 1
+uv run pytest -q fixtures/pagination/tests/acceptance
+PAGINATION_IMPLEMENTATION=offset-baseline uv run pytest -q fixtures/pagination/tests/acceptance  # expected exit 1
+uv run patchpilot check-diff --contract examples/pagination-contract.json --base HEAD  # expected policy rejection, including untracked files

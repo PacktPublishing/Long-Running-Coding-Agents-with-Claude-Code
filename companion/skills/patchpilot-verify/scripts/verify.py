@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 VERSION = "1.0.0"
+PACKAGE_VERSION = "2.0.0"
 MAX_JSON_BYTES = 65536
 
 
@@ -74,7 +75,7 @@ def page(mode, tenant, after, size):
         # Filtering still protects tenants, but selection can short-fill a page.
         return [row for row in eligible[:size] if row[1] == tenant]
     if mode == "unfiltered":
-        # Separate negative fixture: tenant authorisation is absent.
+        # Separate negative fixture: tenant authorization is absent.
         return eligible[:size]
     raise ValueError("invalid-candidate")
 
@@ -96,7 +97,7 @@ def verify(request, root=ROOT, timeout=2.0):
     candidate = validate(request)
     check_reference(root)
     digest = hashlib.sha256(canonical(candidate)).hexdigest()
-    base = {"schema_version": VERSION, "skill": "patchpilot-verify", "candidate_sha256": digest,
+    base = {"schema_version": VERSION, "package_version": PACKAGE_VERSION, "skill": "patchpilot-verify", "candidate_sha256": digest,
             "reference_sha256": hashlib.sha256(REFERENCE).hexdigest(), "accepted": False}
     try:
         result = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker"],

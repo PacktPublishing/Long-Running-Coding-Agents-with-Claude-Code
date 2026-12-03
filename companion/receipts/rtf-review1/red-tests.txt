@@ -1,0 +1,160 @@
+warning: `VIRTUAL_ENV=/Users/thomasdevos/.hermes/hermes-agent/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+FFFFF.......FF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_invalid_junit_structure_or_counts[<testsuites><testcase classname="test_gate" name="test_required"/></testsuites>] _
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_invalid_junit_structure_o0')
+xml = '<testsuites><testcase classname="test_gate" name="test_required"/></testsuites>'
+
+    @pytest.mark.parametrize('xml', [
+        '<testsuites>' + CASE + '</testsuites>',
+        '<testsuite tests="0">' + CASE + '</testsuite>',
+        '<testsuite failures="1">' + CASE + '</testsuite>',
+        '<testsuite><garbage>' + CASE + '</garbage></testsuite>',
+        '<testsuite>' + CASE + '<unknown/></testsuite>',
+        '<testsuite>',
+        '<!DOCTYPE testsuite><testsuite>' + CASE + '</testsuite>',
+    ])
+    def test_invalid_junit_structure_or_counts(tmp_path, xml):
+        path = tmp_path / 'report.xml'
+        path.write_text(xml)
+>       assert not validate_junit(path, ('test_gate::test_required',))['valid']
+E       assert not True
+
+tests/test_audit_regressions.py:23: AssertionError
+_ test_invalid_junit_structure_or_counts[<testsuite tests="0"><testcase classname="test_gate" name="test_required"/></testsuite>] _
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_invalid_junit_structure_o1')
+xml = '<testsuite tests="0"><testcase classname="test_gate" name="test_required"/></testsuite>'
+
+    @pytest.mark.parametrize('xml', [
+        '<testsuites>' + CASE + '</testsuites>',
+        '<testsuite tests="0">' + CASE + '</testsuite>',
+        '<testsuite failures="1">' + CASE + '</testsuite>',
+        '<testsuite><garbage>' + CASE + '</garbage></testsuite>',
+        '<testsuite>' + CASE + '<unknown/></testsuite>',
+        '<testsuite>',
+        '<!DOCTYPE testsuite><testsuite>' + CASE + '</testsuite>',
+    ])
+    def test_invalid_junit_structure_or_counts(tmp_path, xml):
+        path = tmp_path / 'report.xml'
+        path.write_text(xml)
+>       assert not validate_junit(path, ('test_gate::test_required',))['valid']
+E       assert not True
+
+tests/test_audit_regressions.py:23: AssertionError
+_ test_invalid_junit_structure_or_counts[<testsuite failures="1"><testcase classname="test_gate" name="test_required"/></testsuite>] _
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_invalid_junit_structure_o2')
+xml = '<testsuite failures="1"><testcase classname="test_gate" name="test_required"/></testsuite>'
+
+    @pytest.mark.parametrize('xml', [
+        '<testsuites>' + CASE + '</testsuites>',
+        '<testsuite tests="0">' + CASE + '</testsuite>',
+        '<testsuite failures="1">' + CASE + '</testsuite>',
+        '<testsuite><garbage>' + CASE + '</garbage></testsuite>',
+        '<testsuite>' + CASE + '<unknown/></testsuite>',
+        '<testsuite>',
+        '<!DOCTYPE testsuite><testsuite>' + CASE + '</testsuite>',
+    ])
+    def test_invalid_junit_structure_or_counts(tmp_path, xml):
+        path = tmp_path / 'report.xml'
+        path.write_text(xml)
+>       assert not validate_junit(path, ('test_gate::test_required',))['valid']
+E       assert not True
+
+tests/test_audit_regressions.py:23: AssertionError
+_ test_invalid_junit_structure_or_counts[<testsuite><garbage><testcase classname="test_gate" name="test_required"/></garbage></testsuite>] _
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_invalid_junit_structure_o3')
+xml = '<testsuite><garbage><testcase classname="test_gate" name="test_required"/></garbage></testsuite>'
+
+    @pytest.mark.parametrize('xml', [
+        '<testsuites>' + CASE + '</testsuites>',
+        '<testsuite tests="0">' + CASE + '</testsuite>',
+        '<testsuite failures="1">' + CASE + '</testsuite>',
+        '<testsuite><garbage>' + CASE + '</garbage></testsuite>',
+        '<testsuite>' + CASE + '<unknown/></testsuite>',
+        '<testsuite>',
+        '<!DOCTYPE testsuite><testsuite>' + CASE + '</testsuite>',
+    ])
+    def test_invalid_junit_structure_or_counts(tmp_path, xml):
+        path = tmp_path / 'report.xml'
+        path.write_text(xml)
+>       assert not validate_junit(path, ('test_gate::test_required',))['valid']
+E       assert not True
+
+tests/test_audit_regressions.py:23: AssertionError
+_ test_invalid_junit_structure_or_counts[<testsuite><testcase classname="test_gate" name="test_required"/><unknown/></testsuite>] _
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_invalid_junit_structure_o4')
+xml = '<testsuite><testcase classname="test_gate" name="test_required"/><unknown/></testsuite>'
+
+    @pytest.mark.parametrize('xml', [
+        '<testsuites>' + CASE + '</testsuites>',
+        '<testsuite tests="0">' + CASE + '</testsuite>',
+        '<testsuite failures="1">' + CASE + '</testsuite>',
+        '<testsuite><garbage>' + CASE + '</garbage></testsuite>',
+        '<testsuite>' + CASE + '<unknown/></testsuite>',
+        '<testsuite>',
+        '<!DOCTYPE testsuite><testsuite>' + CASE + '</testsuite>',
+    ])
+    def test_invalid_junit_structure_or_counts(tmp_path, xml):
+        path = tmp_path / 'report.xml'
+        path.write_text(xml)
+>       assert not validate_junit(path, ('test_gate::test_required',))['valid']
+E       assert not True
+
+tests/test_audit_regressions.py:23: AssertionError
+__________________ test_loop_budget_dominates_command_budget ___________________
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_loop_budget_dominates_com0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107118550>
+
+    def test_loop_budget_dominates_command_budget(tmp_path, monkeypatch):
+        import patchpilot.cli as cli
+        from patchpilot.contract import TaskContract
+        contract = TaskContract('test', ('src',), (), (('test',),), 1, 3, 2, 10)
+        monkeypatch.setattr(cli, 'collect_provenance', lambda *args: {})
+        clock = iter((0, 1, 4))
+        monkeypatch.setattr(cli.time, 'monotonic', lambda: next(clock))
+        def verify(argv, cwd, timeout, **kwargs):
+            assert timeout == 2
+            from types import SimpleNamespace
+            return SimpleNamespace(status='timeout', as_dict=lambda: {'status': 'timeout', 'sha256': 'x'})
+        monkeypatch.setattr(cli, 'run_verifier', verify)
+>       assert cli._verify(contract, Path('unused'), tmp_path / 'run') == cli.OUTCOME_CODES['loop_timeout']
+E       AssertionError: assert 6 == 9
+E        +  where 6 = <function _verify at 0x107190ae0>(TaskContract(objective='test', allowed_paths=('src',), protected_paths=(), verifier_commands=(('test',),), max_iterations=1, max_wall_seconds=3, max_repeated_action=2, command_timeout_seconds=10, required_test_ids=()), PosixPath('unused'), (PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_loop_budget_dominates_com0') / 'run'))
+E        +    where <function _verify at 0x107190ae0> = <module 'patchpilot.cli' from '/Users/thomasdevos/Personal Vaults/second-brain-2024/Efforts/Books/technical writing/Technical Writing/loop-engineering-with-claude/companion/src/patchpilot/cli.py'>._verify
+E        +    and   PosixPath('unused') = Path('unused')
+
+tests/test_audit_regressions.py:79: AssertionError
+----------------------------- Captured stdout call -----------------------------
+timeout: 1/1 verifier(s) completed
+___________________________ test_replay_wall_budget ____________________________
+
+tmp_path = PosixPath('/private/var/folders/j1/qmqgmbqj0x7c8__ljl0zpf840000gn/T/pytest-of-thomasdevos/pytest-31/test_replay_wall_budget0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1071aae90>
+
+    def test_replay_wall_budget(tmp_path, monkeypatch):
+        import patchpilot.replay as replay
+        from patchpilot.contract import TaskContract
+        contract = TaskContract('test', ('src',), (), (('test',),), 10, 1, 2)
+        actions = tmp_path / 'actions.jsonl'
+        actions.write_text('{}\n')
+        clock = iter((0, 2))
+>       monkeypatch.setattr(replay.time, 'monotonic', lambda: next(clock))
+                            ^^^^^^^^^^^
+E       AttributeError: module 'patchpilot.replay' has no attribute 'time'
+
+tests/test_audit_regressions.py:89: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_audit_regressions.py::test_invalid_junit_structure_or_counts[<testsuites><testcase classname="test_gate" name="test_required"/></testsuites>]
+FAILED tests/test_audit_regressions.py::test_invalid_junit_structure_or_counts[<testsuite tests="0"><testcase classname="test_gate" name="test_required"/></testsuite>]
+FAILED tests/test_audit_regressions.py::test_invalid_junit_structure_or_counts[<testsuite failures="1"><testcase classname="test_gate" name="test_required"/></testsuite>]
+FAILED tests/test_audit_regressions.py::test_invalid_junit_structure_or_counts[<testsuite><garbage><testcase classname="test_gate" name="test_required"/></garbage></testsuite>]
+FAILED tests/test_audit_regressions.py::test_invalid_junit_structure_or_counts[<testsuite><testcase classname="test_gate" name="test_required"/><unknown/></testsuite>]
+FAILED tests/test_audit_regressions.py::test_loop_budget_dominates_command_budget
+FAILED tests/test_audit_regressions.py::test_replay_wall_budget - AttributeEr...
+7 failed, 7 passed in 0.18s

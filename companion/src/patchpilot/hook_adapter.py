@@ -92,6 +92,9 @@ class Controller:
         return Reply(output, code, record)
 
     def terminal(self, event: str, rule: str, code: int = 0) -> Reply:
+        # Exit 2 on Stop requests continuation; halt with JSON at exit 0.
+        if event == "Stop":
+            code = 0
         self.closed = True
         self.pending.clear()
         return self.reply(event, rule, "stopped_unsuccessful",
@@ -167,10 +170,13 @@ class Controller:
                     rule = "pre.fake_allowed" if allowed else "pre.policy_denied"
             if allowed and action_id is not None:
                 self.pending[ident] = (binding, action_id)
+            # No objection is not pre-approval of a real tool. Preserve its
+            # normal permission flow; only the inert target ran above.
+            output = {} if allowed else {"hookSpecificOutput": {
+                "hookEventName": event, "permissionDecision": "deny",
+                "permissionDecisionReason": rule}}
             return self.reply(event, rule, "allowed" if allowed else "denied",
-                              {"hookSpecificOutput": {"hookEventName": event,
-                               "permissionDecision": "allow" if allowed else "deny",
-                               "permissionDecisionReason": rule}}, action=action_id)
+                              output, action=action_id)
         except Exception:
             # Never echo exception details, which can contain synthetic secrets.
             # Generic continue:false terminates instead of requesting Stop recursion.
