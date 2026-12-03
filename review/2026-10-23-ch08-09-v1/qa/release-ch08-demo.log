@@ -1,6 +1,0 @@
-Simulation only; no shell, network, real tests, or PR creation.
-unapproved: {"allowed": false, "reason": "missing or expired approval", "value": null}
-approved: {"allowed": true, "reason": "fake operation dispatched", "value": "FAKE PR proposal for fixtures/readme.txt (44aadb35259312faefc6c2eb8c38a612e5006868f429679e026326e85869f1a1)"}
-replay: {"allowed": false, "reason": "missing or expired approval", "value": null}
-unsupported completion: {"allowed": false, "reason": "retry: missing, expired, or failing receipt", "value": null}
-completion: {"allowed": true, "reason": "complete: required local tests passed", "value": null}

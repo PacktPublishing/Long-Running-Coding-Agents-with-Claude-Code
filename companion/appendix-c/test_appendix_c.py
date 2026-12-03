@@ -18,7 +18,7 @@ TEST_ROOT.mkdir(exist_ok=True)
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / 'reviews/appendix-c' / (name + '.py'))
+    spec = importlib.util.spec_from_file_location(name, ROOT / 'companion/appendix-c' / (name + '.py'))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -65,7 +65,7 @@ class ProbeTests(unittest.TestCase):
 
     def test_missing_sdk_fails_without_fallback(self):
         env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
-        run = subprocess.run([sys.executable, '-S', str(ROOT / 'reviews/appendix-c/check_versions.py')],
+        run = subprocess.run([sys.executable, '-S', str(ROOT / 'companion/appendix-c/check_versions.py')],
                              capture_output=True, text=True, env=env)
         self.assertEqual(run.returncode, 1)
         report = json.loads(run.stdout)

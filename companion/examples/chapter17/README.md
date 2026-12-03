@@ -35,7 +35,7 @@ Every document requires integer `schema_version: 2`, string `loop_id`, the match
 
 ### Governance charter
 
-Version 2 adds required decision-right backups and a proposed absence handover. Version 1 packs are rejected rather than silently supplied with inferred authority. Copy the current templates and review every assignment when migrating an operator draft. The historical `reviews/chapter-17/build_artifacts.py` generator produces version 1 and is retained as immutable producer evidence; do not run it over the corrected packs. The correction lane's one-time `update_packs.py` migrates teaching fixtures only, not private operator drafts.
+Version 2 adds required decision-right backups and a proposed absence handover. Version 1 packs are rejected rather than silently supplied with inferred authority. Copy the current templates and review every assignment when migrating an operator draft.
 
 `state` is HOLD, REHEARSAL or PROPOSED-PILOT. Record `execution_route`, `allowed_scope`, `forbidden_effects`, proposal/promotion/stop/restart owners, review `forums`, `stop_triggers`, one `exception` record and `production_prerequisites`. The proposal and promotion roles must differ.
 This separation includes their backup sets. A forum has name, cadence, owner and output. Each prerequisite has id, owner, status (open or demonstrated), and nullable evidence locator.
