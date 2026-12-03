@@ -1,1 +1,0 @@
-{"accepted": false, "candidate_sha256": "4a9cb4f0b446491062ff59c24307db9904eb5d3f22bb0c99d8ba46caafdb07b4", "reference_sha256": "f03de4c106c38af7e0d9e398b28bb7fe57e9b23c57d775cbb2fdb429780ef145", "schema_version": "1.0.0", "skill": "patchpilot-verify", "status": "rejected", "tests": {"alpha-page-exact": false, "stable-cursor": false, "unknown-tenant": false}}

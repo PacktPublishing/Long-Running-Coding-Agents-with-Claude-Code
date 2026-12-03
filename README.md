@@ -4,9 +4,9 @@ Companion code for **Chapters 1 to 17 and Appendices A to C**. This release cont
 
 The code in `companion/` is synchronised with the book's chapter text of December 2026. Latest full run, from `companion/` on Linux with CPython 3.12: **816 passed, 4 skipped; 90.77% statement coverage** of the `patchpilot` package. The 4 skipped tests compare the code listings printed in the book with this code. They need the book manuscript, which is not part of this repository, and skip themselves when it is absent.
 
-Chapters 8–9 review revision: **521 passed; 93.26% package statement coverage**. See [review and executed evidence](review/2026-10-23-ch08-09-v1/REVIEW.md). Run `uv run --frozen python examples/chapter_08_demo.py` and `uv run --frozen python examples/chapter_09_demo.py` from `companion/`. Receipt input bounds and immutable recovery inputs have negative regressions. Same-user report forgery, FIFO blocking, hostile filesystem races and live Claude integration remain outside the verified guarantees.
+Chapters 8 to 9 review revision: **521 passed; 93.26% package statement coverage**. Run `uv run --frozen python examples/chapter_08_demo.py` and `uv run --frozen python examples/chapter_09_demo.py` from `companion/`. Receipt input bounds and immutable recovery inputs have negative regressions. Same-user report forgery, FIFO blocking, hostile filesystem races and live Claude integration remain outside the verified guarantees.
 
-Chapters 10–11 review revision: **564 passed; 93.26% package statement coverage**, excluding standalone demos from that denominator. See [review and evidence](review/2026-10-23-ch10-11-v1/REVIEW.md). Exact-type evidence comparison rejects Boolean/integer and integer/float aliases. A matching-digest forged report still falsely passes the unauthenticated Chapter 10 consumer; its regression documents that limitation.
+Chapters 10 to 11 review revision: **564 passed; 93.26% package statement coverage**, excluding standalone demos from that denominator. Exact-type evidence comparison rejects Boolean/integer and integer/float aliases. A matching-digest forged report still falsely passes the unauthenticated Chapter 10 consumer; its regression documents that limitation.
 
 ## Chapter guide
 
@@ -33,11 +33,11 @@ Paths below are relative to `companion/`, matching the book's `cd companion` com
 | 17 - Build the production operating model | `examples/chapter17/` (templates, worked examples, `validate.py` and its tests) |
 | Appendix A - Loop contract and graph templates | `examples/appendix_a/` (templates, worksheets, `exercise.py`, `prepare.py`) |
 | Appendix B - Setup and repository map | the whole of `companion/`; see the repository map table in the appendix |
-| Appendix C - Mutable Claude interfaces | `pyproject.toml`, `uv.lock` and the compatibility and source probes in `tests/` |
+| Appendix C - Mutable Claude interfaces | `pyproject.toml`, `uv.lock` and the compatibility and source probes in `appendix-c/` |
 
 The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed.
 
-Chapters 6–7 review revision: **365 passed; 95.83% statement coverage** of `patchpilot` on macOS, CPython 3.12.13. Standalone skill scripts are executed by tests but excluded from that coverage denominator. See [review and evidence](review/2026-10-23-ch06-07-v1/REVIEW.md) and [implementation limits](companion/docs/chapter-05-08-implementation-notes.md). Earlier delivery receipts below remain historical and unchanged.
+Chapters 6 to 7 review revision: **365 passed; 95.83% statement coverage** of `patchpilot` on macOS, CPython 3.12.13. Standalone skill scripts are executed by tests but excluded from that coverage denominator. See [implementation limits](companion/docs/chapter-05-08-implementation-notes.md).
 
 From `companion/`:
 
@@ -49,7 +49,7 @@ uv run --frozen python skills/patchpilot-verify/scripts/verify.py skills/patchpi
 uv run --frozen python skills/patchpilot-verify/scripts/verify.py skills/patchpilot-verify/fixtures/unfiltered.json
 ```
 
-The forged matching-digest worker regression intentionally passes by observing false acceptance. It is evidence of a remaining trust boundary, not a forgery defense. For the Chapter 7 demo use a fresh external output directory, as in the command recorded in the review's `RELEASE-TESTS.json`.
+The forged matching-digest worker regression intentionally passes by observing false acceptance. It is evidence of a remaining trust boundary, not a forgery defense. For the Chapter 7 demo use a fresh external output directory.
 
 ## Setup and tests
 
@@ -67,7 +67,7 @@ PYTHONPATH=src uv run --frozen --with pyyaml==6.0.3 \
   --junitxml="$RUNS/tests.xml"
 ```
 
-Chapter 5 review revision: validated on macOS, CPython 3.12.13: **265 tests passed; 95.58% statement coverage**. See [Chapter 5 acceptance evidence](review/2026-10-23-ch05-v2/README.md). The earlier [Chapters 1–4 receipt](review/2026-10-23-v1/README.md) remains unchanged. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
+Chapter 5 review revision: validated on macOS, CPython 3.12.13: **265 tests passed; 95.58% statement coverage**. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
 
 The full-coverage command adds PyYAML and the Claude SDK to uv's temporary environment; the development group alone does not install them. Use `python -m pytest` so tests run in that environment. The SDK tests use local fixtures and need no model credentials. Initial installation needs network access or a populated uv cache. JUnit and coverage JSON are written to `$RUNS`; the 90% threshold and all tests remain enabled.
 

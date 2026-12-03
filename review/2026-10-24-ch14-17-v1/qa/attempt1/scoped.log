@@ -1,9 +1,0 @@
-s.s...s...s.....................                                         [100%]
-=========================== short test summary info ============================
-SKIPPED [1] tests/test_sdk_controller.py:7: could not import 'claude_agent_sdk': No module named 'claude_agent_sdk'
-SKIPPED [1] tests/test_operational_service.py:4: could not import 'claude_agent_sdk': No module named 'claude_agent_sdk'
-SKIPPED [1] tests/test_repair_graph.py:24: replacement uses optional SDK permission types
-SKIPPED [1] tests/test_repair_graph.py:49: replacement uses optional SDK permission types
-SKIPPED [1] tests/test_repair_graph.py:68: replacement uses optional SDK permission types
-SKIPPED [1] tests/test_repair_graph.py:104: replacement uses optional SDK permission types
-28 passed, 6 skipped in 4.05s
