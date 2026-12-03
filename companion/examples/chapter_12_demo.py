@@ -36,8 +36,12 @@ class Budget:
         natural(estimate)
         if not isinstance(identity, str) or not identity or identity in self.admitted:
             raise ValueError('unique nonempty attempt identity required')
-        if self.stopped or self.calls >= self.call_cap or self.observed + sum(self.held.values()) + estimate > self.cap:
-            raise RuntimeError('admission denied')
+        if self.stopped:
+            raise RuntimeError('admission denied: latched-stop')
+        if self.calls >= self.call_cap:
+            raise RuntimeError('admission denied: call-cap')
+        if self.observed + sum(self.held.values()) + estimate > self.cap:
+            raise RuntimeError('admission denied: cost-cap')
         self.held[identity] = estimate
         self.admitted.add(identity)
         self.calls += 1
@@ -57,6 +61,7 @@ def recover(outcomes, *, cap=12, call_cap=3, max_attempts=3):
     natural(max_attempts)
     budget = Budget(cap, call_cap)
     trace = []
+    verified_outcomes = 0
     status = 'attempt-limit'
     for n, outcome in enumerate(outcomes):
         if n >= max_attempts:
@@ -64,8 +69,8 @@ def recover(outcomes, *, cap=12, call_cap=3, max_attempts=3):
         attempt = f'attempt-{n}'
         try:
             budget.reserve(attempt, 4)
-        except RuntimeError:
-            status = 'budget-stop'
+        except RuntimeError as error:
+            status = str(error).removeprefix('admission denied: ')
             break
         if outcome == 'unknown-effect':
             # No receipt: keep reservation outstanding and stop dispatch.
@@ -74,17 +79,24 @@ def recover(outcomes, *, cap=12, call_cap=3, max_attempts=3):
             break
         if outcome not in ('transient-no-effect', 'semantic', 'environment', 'ok'):
             status = 'invalid-outcome-escalate'
+            trace.append(outcome)
             break
         budget.settle(attempt, 3)
         trace.append(outcome)
         if outcome == 'ok':
             status = 'verified-fixture'
+            verified_outcomes += 1
             break
-        if outcome != 'transient-no-effect':
-            status = 'human-escalation'
+        if outcome == 'semantic':
+            status = 'reject-and-diagnose'
+            break
+        if outcome == 'environment':
+            status = 'restore-or-escalate'
             break
     return {'status': status, 'calls': budget.calls, 'observed_units': budget.observed,
-            'reserved_units': sum(budget.held.values()), 'trace': trace}
+            'reserved_units': sum(budget.held.values()), 'trace': trace,
+            'verified_outcomes': verified_outcomes,
+            'cost_per_verified_fixture': E['ratio'](budget.observed, verified_outcomes)}
 
 
 def rollback_exercise():
@@ -120,7 +132,7 @@ def run():
     if (recovered['calls'], recovered['observed_units'], unknown['calls'], unknown['reserved_units'], limited['calls'], denied['calls'], semantic['calls']) != (2, 6, 1, 4, 3, 1, 1):
         raise RuntimeError('recovery bounds violated')
     if [r['status'] for r in (recovered, unknown, limited, denied, semantic)] != [
-        'verified-fixture', 'reconcile-and-escalate', 'attempt-limit', 'budget-stop', 'human-escalation'
+        'verified-fixture', 'reconcile-and-escalate', 'attempt-limit', 'cost-cap', 'reject-and-diagnose'
     ]:
         raise RuntimeError('recovery decisions violated')
     breaker = RepeatedActionCircuitBreaker(2)
@@ -131,7 +143,7 @@ def run():
         raise RuntimeError('positive evaluation failed')
     return {'synthetic': True, 'recovered': recovered, 'unknown': unknown, 'limited': limited,
             'denied': denied, 'semantic': semantic, 'rollback': rollback_exercise(),
-            'cost_per_verified_fixture': recovered['observed_units'] / 1}
+            'cost_per_verified_fixture': recovered['cost_per_verified_fixture']}
 
 
 if __name__ == '__main__':

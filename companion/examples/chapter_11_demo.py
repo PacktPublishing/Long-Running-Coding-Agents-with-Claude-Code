@@ -11,7 +11,7 @@ CASES = [
     {'id': 'dev-short', 'split': 'development', 'tenant': 'alpha', 'after': 0, 'size': 2, 'expected': [(1, 'alpha'), (3, 'alpha')]},
     {'id': 'reg-short', 'split': 'regression', 'tenant': 'beta', 'after': 0, 'size': 2, 'expected': [(2, 'beta'), (4, 'beta')]},
     {'id': 'reg-disclosure', 'split': 'regression', 'tenant': 'unknown', 'after': 0, 'size': 2, 'expected': []},
-    {'id': 'hold-cursor', 'split': 'holdout', 'tenant': 'alpha', 'after': 3, 'size': 2, 'expected': [(5, 'alpha')]},
+    {'id': 'hold-cursor', 'split': 'holdout', 'tenant': 'beta', 'after': 2, 'size': 1, 'expected': [(4, 'beta')]},
     {'id': 'hold-disclosure', 'split': 'holdout', 'tenant': 'unknown', 'after': 3, 'size': 2, 'expected': []},
 ]
 
@@ -78,10 +78,20 @@ def _same_record(actual, expected):
 
 def compare(baseline, candidate, cases=CASES, expected_baseline='slice-first', expected_candidate='local-exception'):
     """Recompute trusted observations; caller strings are not authenticated receipts."""
+    validate_cases(cases)
+    for record in (baseline, candidate):
+        if not isinstance(record, dict):
+            raise ValueError('invalid evidence: expected a record')
+        if record.get('testset') != digest(cases):
+            raise ValueError('incomparable test set: rerun both candidates')
+    if candidate.get('mode') != expected_candidate:
+        raise ValueError('unexpected candidate mode: check expected_candidate')
+    if baseline.get('mode') != expected_baseline:
+        raise ValueError('unexpected baseline mode: check expected_baseline')
     # Plain dict equality accepts bool/int and int/float aliases in nested records.
     if (not _same_record(baseline, evaluate(expected_baseline, cases))
             or not _same_record(candidate, evaluate(expected_candidate, cases))):
-        raise ValueError('incomparable or invalid evidence')
+        raise ValueError('invalid evidence: record differs from trusted observations')
     pairs = list(zip(baseline['observations'], candidate['observations']))
     regressions = [b['id'] for b, c in pairs if b['correct'] and not c['correct']]
     recovered = [b['id'] for b, c in pairs if not b['correct'] and c['correct']]

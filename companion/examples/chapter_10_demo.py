@@ -8,28 +8,68 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'skills/patchpilot-verify/scripts/verify.py'
 
 
-def decision(reports, candidate_sha256):
-    """All observations must bind to this candidate and pass. No retry laundering."""
-    if not isinstance(reports, (list, tuple)) or not reports:
-        return 'blocked'
-    if not isinstance(candidate_sha256, str) or len(candidate_sha256) != 64 or any(c not in '0123456789abcdef' for c in candidate_sha256):
-        return 'blocked'
-    for report in reports:
-        if not isinstance(report, dict):
-            return 'blocked'
-        if report.get('candidate_sha256') != candidate_sha256:
-            return 'blocked'
-        if report.get('status') not in ('accepted', 'rejected'):
-            return 'blocked'
-        tests = report.get('tests')
-        if not isinstance(tests, dict) or set(tests) != {'alpha-page-exact', 'stable-cursor', 'unknown-tenant'}:
-            return 'blocked'
-        if any(type(v) is not bool for v in tests.values()):
-            return 'blocked'
-        expected = all(tests.values())
-        if report.get('accepted') is not expected or (report['status'] == 'accepted') != expected:
-            return 'blocked'
-    return 'accepted' if all(r['accepted'] for r in reports) else 'rejected'
+def _digest(value):
+    return (isinstance(value, str) and len(value) == 64
+            and all(c in '0123456789abcdef' for c in value))
+
+
+def _classify(report, candidate_sha256, reference_sha256):
+    if not isinstance(report, dict):
+        return 'blocked', 'report is not an object'
+    if not _digest(candidate_sha256) or report.get('candidate_sha256') != candidate_sha256:
+        return 'blocked', 'candidate identity is invalid or mismatched'
+    if reference_sha256 is not None and (not _digest(reference_sha256)
+            or report.get('reference_sha256') != reference_sha256):
+        return 'blocked', 'reference identity is invalid or mismatched'
+    if report.get('status') not in ('accepted', 'rejected'):
+        return 'blocked', 'report status is unavailable or unsupported'
+    tests = report.get('tests')
+    if not isinstance(tests, dict) or set(tests) != {'alpha-page-exact', 'stable-cursor', 'unknown-tenant'}:
+        return 'blocked', 'required check names are missing or unexpected'
+    if any(type(v) is not bool for v in tests.values()):
+        return 'blocked', 'check results must be Booleans'
+    expected = all(tests.values())
+    if report.get('accepted') is not expected or (report['status'] == 'accepted') != expected:
+        return 'blocked', 'aggregate fields contradict check results'
+    if not expected:
+        failed = ', '.join(name for name, passed in tests.items() if not passed)
+        return 'rejected', 'required checks failed: ' + failed
+    return 'accepted', 'all required checks passed'
+
+
+def decision_details(reports, candidate_sha256, reference_sha256=None, expected_runs=None):
+    """Classify every report, retaining failures before considering evidence gaps."""
+    observations = []
+    reasons = []
+    if not isinstance(reports, (list, tuple)):
+        reasons.append('reports must be a list or tuple')
+        reports = []
+    if not reports:
+        reasons.append('no reports supplied')
+    if not _digest(candidate_sha256):
+        reasons.append('expected candidate digest is invalid')
+    if reference_sha256 is not None and not _digest(reference_sha256):
+        reasons.append('expected reference digest is invalid')
+    if expected_runs is not None:
+        if type(expected_runs) is not int or expected_runs < 1:
+            reasons.append('expected run count must be a positive integer')
+        elif len(reports) != expected_runs:
+            reasons.append('report count differs from expected runs')
+    for index, report in enumerate(reports):
+        status, reason = _classify(report, candidate_sha256, reference_sha256)
+        observations.append({'index': index, 'status': status, 'reason': reason, 'report': report})
+    if any(item['status'] == 'rejected' for item in observations):
+        status = 'rejected'
+    elif reasons or any(item['status'] == 'blocked' for item in observations):
+        status = 'blocked'
+    else:
+        status = 'accepted'
+    return {'status': status, 'reports': observations, 'reasons': reasons}
+
+
+def decision(reports, candidate_sha256, reference_sha256=None, expected_runs=None):
+    """Keep the original string interface for callers that only need the status."""
+    return decision_details(reports, candidate_sha256, reference_sha256, expected_runs)['status']
 
 
 def run():
