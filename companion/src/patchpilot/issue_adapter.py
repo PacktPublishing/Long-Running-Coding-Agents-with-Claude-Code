@@ -21,7 +21,7 @@ from .provenance import Authority, SourceTrust
 MAX_BYTES = 8192
 _ID = re.compile(r"PP-[1-9][0-9]{0,5}\Z")
 _KEY = re.compile(r"[a-zA-Z0-9_-]{1,64}\Z")
-_SECRET = re.compile(r"SYNTHETIC_SECRET_[A-Za-z0-9_-]+")
+_SECRET = re.compile(r"SYNTHETIC_SECRET_[A-Za-z0-9_-]+", re.IGNORECASE)
 _URL = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 
 
@@ -156,7 +156,7 @@ class DiscoveryAdapter:
     """Only read_issue dispatch exists. Injection in body remains inert data.
 
     Retryable source timeout/temporary codes use a total cooperative deadline.
-    A trusted Reader must honour timeout; Python cannot pre-empt an arbitrary
+    A trusted Reader must honor timeout; Python cannot pre-empt an arbitrary
     injected callable. Rate limits return immediately for external scheduling.
     Cache/idempotency state is bounded, per instance, and not durable.
     """
@@ -199,7 +199,10 @@ class DiscoveryAdapter:
         if len(self._cache) >= self._max_keys:
             return Result("capacity_exhausted", 0)
         result = self._read(arguments["issue_id"])
-        self._cache[idempotency_key] = (fingerprint, result)
+        # Retain observations, including an observed absence or invalid response.
+        # Scheduling/deadline refusals must leave the key available for recovery.
+        if result.attempts and result.status in {"ok", "unavailable", "malformed", "oversized"}:
+            self._cache[idempotency_key] = (fingerprint, result)
         return result
 
     def _read(self, issue_id: str) -> Result:

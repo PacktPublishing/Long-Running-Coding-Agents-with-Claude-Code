@@ -34,7 +34,7 @@ def test_recorded_lifecycle_exact_outputs_and_spy():
     assert replies[0].output == {"hookSpecificOutput": {
         "hookEventName": "PreToolUse", "permissionDecision": "deny",
         "permissionDecisionReason": "pre.capability_denied"}}
-    assert replies[1].output["hookSpecificOutput"]["permissionDecision"] == "allow"
+    assert replies[1].output == {}  # No pre-approval of a real tool.
     assert replies[2].output == {}
     assert replies[1].record["action_identity"] == replies[2].record["action_identity"]
     assert replies[3].output == {"decision": "block", "reason": "Fresh trusted verification required"}
@@ -59,12 +59,13 @@ def test_recorded_lifecycle_exact_outputs_and_spy():
 def test_malformed_input_fails_closed_exact_cli(text):
     controller = Controller()
     reply = controller.handle(text)
-    assert reply.code == 2
+    code = 0 if text == event(3, stop_hook_active="false") else 2
+    assert reply.code == code
     assert reply.output == {"continue": False, "stopReason": "adapter.invalid_or_unavailable"}
     assert controller.closed and controller.calls == []
     assert controller.handle(LINES[1]).record["rule"] == "controller.closed"
     result = run_cli(text)
-    assert result.returncode == 2
+    assert result.returncode == code
     assert result.stdout == canonical(reply.output) + "\n"
     assert result.stderr == canonical(reply.record) + "\n"
 
@@ -212,3 +213,16 @@ def test_hook_directory_entrypoint():
     assert result.returncode == 0
     assert result.stdout == canonical(expected.output) + "\n"
     assert result.stderr == canonical(expected.record) + "\n"
+
+
+@pytest.mark.parametrize("index,expected_code", [(1, 2), (3, 0)])
+def test_gate_failure_uses_event_specific_exit(index, expected_code):
+    def fail():
+        raise RuntimeError("SYNTHETIC_SECRET_ONLY")
+    controller = Controller(check=fail)
+    reply = controller.handle(LINES[index])
+    assert reply.code == expected_code
+    assert reply.output == {"continue": False,
+                            "stopReason": "adapter.invalid_or_unavailable"}
+    assert controller.closed and controller.calls == []
+    assert "SYNTHETIC_SECRET_ONLY" not in canonical(reply.record)

@@ -1,6 +1,8 @@
 # Loop Engineering with Claude Code
 
-Companion code for **Chapters 1–11**. This release contains those chapters' PatchPilot exercises and shared dependencies. Chapters 12–17 are not yet included.
+Companion code for **Chapters 1 to 17 and Appendices A to C**. This release contains the PatchPilot exercises for every chapter and appendix, with their shared dependencies.
+
+The code in `companion/` is synchronised with the book's chapter text of December 2026. Latest full run, from `companion/` on Linux with CPython 3.12: **816 passed, 4 skipped; 90.77% statement coverage** of the `patchpilot` package. The 4 skipped tests compare the code listings printed in the book with this code. They need the book manuscript, which is not part of this repository, and skip themselves when it is absent.
 
 Chapters 8–9 review revision: **521 passed; 93.26% package statement coverage**. See [review and executed evidence](review/2026-10-23-ch08-09-v1/REVIEW.md). Run `uv run --frozen python examples/chapter_08_demo.py` and `uv run --frozen python examples/chapter_09_demo.py` from `companion/`. Receipt input bounds and immutable recovery inputs have negative regressions. Same-user report forgery, FIFO blocking, hostile filesystem races and live Claude integration remain outside the verified guarantees.
 
@@ -23,8 +25,17 @@ Paths below are relative to `companion/`, matching the book's `cd companion` com
 | 9 — State, checkpoints and resumable work | `src/patchpilot/checkpoint.py`, `examples/chapter_09_demo.py`, checkpoint and Chapter 9 delivery tests |
 | 10 — Verification is the product | `examples/chapter_10_demo.py`, `tests/test_verification_ladder.py`, `tests/test_ch10_11_review.py` |
 | 11 — Evals and feedback | `examples/chapter_11_demo.py`, `tests/test_evaluation_feedback.py`, `tests/test_ch10_11_review.py` |
+| 12 - Recovery, budgets and the economics of autonomy | `examples/chapter_12_demo.py`, `tests/test_recovery_budgets.py`, `tests/test_ch12_13_review.py` |
+| 13 - Specialised agents and isolated work | `examples/chapter_13_demo.py`, `tests/test_isolated_work.py`, `tests/test_ch12_13_review.py` |
+| 14 - Program the loop with the Claude Agent SDK | `src/patchpilot/{sdk_controller,sdk_service}.py`, `tests/test_sdk_controller.py` |
+| 15 - Run loops as an operational service | `src/patchpilot/operational_service.py`, `tests/test_operational_service.py`, `tests/test_operational_corrections.py` |
+| 16 - Know when the loop has become a graph | `src/patchpilot/repair_graph.py`, `tests/test_repair_graph.py` |
+| 17 - Build the production operating model | `examples/chapter17/` (templates, worked examples, `validate.py` and its tests) |
+| Appendix A - Loop contract and graph templates | `examples/appendix_a/` (templates, worksheets, `exercise.py`, `prepare.py`) |
+| Appendix B - Setup and repository map | the whole of `companion/`; see the repository map table in the appendix |
+| Appendix C - Mutable Claude interfaces | `pyproject.toml`, `uv.lock` and the compatibility and source probes in `tests/` |
 
-The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed. Chapters 12–17 are not included.
+The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed.
 
 Chapters 6–7 review revision: **365 passed; 95.83% statement coverage** of `patchpilot` on macOS, CPython 3.12.13. Standalone skill scripts are executed by tests but excluded from that coverage denominator. See [review and evidence](review/2026-10-23-ch06-07-v1/REVIEW.md) and [implementation limits](companion/docs/chapter-05-08-implementation-notes.md). Earlier delivery receipts below remain historical and unchanged.
 
