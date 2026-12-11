@@ -36,7 +36,7 @@ def test_rejected_request_never_dispatches(tmp_path,mutation):
     if mutation == 'hardlink': (c.root/'alias.py').hardlink_to(c.root/'pagination.py')
     n = c.state.dispatched
     result = asyncio.run(c.propose(a))
-    assert result['isError'] is True
+    assert result['is_error'] is True
     assert c.state.dispatched == n
     assert (c.root/'pagination.py').read_bytes() == c.before
 
@@ -128,7 +128,7 @@ def test_empty_verifiers_preflight(tmp_path, monkeypatch, route):
         assert c.state.event_count == 0 and c.audit == []
     else:
         c.options()
-        assert asyncio.run(c.sdk_tool.handler(a))['isError'] is True
+        assert asyncio.run(c.sdk_tool.handler(a))['is_error'] is True
     assert c.pending is None and c.state.dispatched == 0
     assert c.state.receipt_sha256 == []
     assert {str(p.relative_to(c.root)): p.read_bytes() for p in c.root.rglob('*') if p.is_file()} == files
@@ -145,7 +145,7 @@ def test_invalid_expiry_rejected_without_effect(tmp_path, expiry, route):
         assert result.status == 'rejected'
     else:
         c.options()
-        assert asyncio.run(c.sdk_tool.handler(a))['isError'] is True
+        assert asyncio.run(c.sdk_tool.handler(a))['is_error'] is True
     assert c.state.dispatched == 0 and c.pending is None
     assert not c.state.receipt_sha256
     assert (c.root / 'pagination.py').read_bytes() == c.before
@@ -160,3 +160,16 @@ def test_midstream_deadline(tmp_path):
             yield None
     assert asyncio.run(c.run(lambda **kw:Client(c,a,**kw),'test')).status=='timeout'
     assert c.state.dispatched==0
+
+
+def test_denied_tool_reaches_mcp_wire_as_is_error(tmp_path):
+    # In-process MCP tools/call through the SDK server; no model or API call.
+    c, a = fixture(tmp_path)
+    a['before_sha256'] = '0' * 64
+    server = c.options().mcp_servers['patchpilot']['instance']
+    entry = server._request_handlers['tools/call']
+    params = entry.params_type.model_validate({'name': 'propose_patch', 'arguments': a})
+    result = asyncio.run(entry.handler(None, params))
+    assert result.model_dump(by_alias=True)['isError'] is True
+    assert c.state.dispatched == 0 and c.pending is None
+    assert (c.root / 'pagination.py').read_bytes() == c.before

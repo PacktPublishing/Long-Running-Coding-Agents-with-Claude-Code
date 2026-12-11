@@ -1,5 +1,5 @@
 import asyncio
-from dataclasses import replace
+from dataclasses import asdict, replace
 import json
 import sys
 
@@ -100,14 +100,34 @@ def test_real_verifier_timeout_routes_to_recovery(tmp_path):
     assert c.state.dispatched == 0
 
 
-def test_deadline_after_replacement_requires_reconciliation(tmp_path):
+def test_deadline_after_replacement_requires_reconciliation(tmp_path, monkeypatch):
     pytest.importorskip('claude_agent_sdk', reason='replacement uses optional SDK permission types')
+    import patchpilot.checkpoint
+    from patchpilot.checkpoint import resume
     c, p, g = make(tmp_path)
     advance(g, 3)
+    require(g.applied and g.node == 'verification', 'replacement must complete before recovery')
+    # A repeated checkpoint call would return 'already_done' and keep the outcome
+    # assertions green, so recovery must not reach the replacement entry point.
+    calls = []
+    def forbidden_resume(*args, **kwargs):
+        calls.append('resume')
+        pytest.fail('recovery repeated the checkpoint replacement')
+    async def forbidden_propose(*args, **kwargs):
+        calls.append('propose')
+        pytest.fail('recovery attempted a new proposal')
+    monkeypatch.setattr('patchpilot.repair_graph.resume', forbidden_resume)
+    monkeypatch.setattr(patchpilot.checkpoint, 'resume', forbidden_resume)
+    monkeypatch.setattr(c, 'propose', forbidden_propose)
     g.clock = lambda: g.deadline + 1
     assert asyncio.run(g.run())['status'] == 'dead_letter'
+    assert calls == []
     assert c.state.dispatched == 1
     assert len(g.verification_receipts) == 0
+    assert (c.root / 'pagination.py').read_text() == p['content']
+    # The spy matters: a direct repeat of the real call is silently idempotent.
+    assert resume(c.root, 'chapter16-' + g.run_id, c.before, p['content'].encode(),
+                  contract=digest(json.dumps(asdict(c.contract), sort_keys=True).encode())) == 'already_done'
 
 
 @pytest.mark.parametrize('mutation', ['deny', 'expiry', 'proposal'])

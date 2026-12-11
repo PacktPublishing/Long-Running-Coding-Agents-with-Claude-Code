@@ -66,3 +66,33 @@ def test_positive_summary_mutation_is_not_hidden_by_optimisation(optimised, repl
     completed = subprocess.run(cmd, capture_output=True, text=True, timeout=35)
     assert completed.returncode != 0
     assert reason in completed.stderr
+
+
+@pytest.mark.parametrize('how', ['commit', 'update-ref'])
+def test_owner_ref_moved_during_verification_refuses_handoff(monkeypatch, how):
+    # Advance the owner ref while the detached verifier checkout is being checked.
+    original = demo.verify
+    seen = {}
+
+    def verify_while_owner_moves(root):
+        if not seen:
+            owner = root.parent / 'owner'
+            seen['base'] = demo.git(owner, 'rev-parse', 'refs/heads/owner')
+            if how == 'commit':
+                demo.git(owner, 'commit', '--allow-empty', '-m', 'concurrent owner decision')
+            else:
+                moved = demo.git(owner, 'commit-tree', seen['base'] + '^{tree}', '-p', seen['base'],
+                                 '-m', 'ref moved without touching the checkout')
+                demo.git(owner, 'update-ref', 'refs/heads/owner', moved, seen['base'])
+            seen['moved'] = demo.git(owner, 'rev-parse', 'refs/heads/owner')
+            seen['verifier_head'] = demo.git(root, 'rev-parse', 'HEAD')
+        report = original(root)
+        seen['verified'] = True
+        return report
+
+    monkeypatch.setattr(demo, 'verify', verify_while_owner_moves)
+    with pytest.raises(RuntimeError, match='owner moved'):
+        demo.run()
+    assert seen['verified'] is True
+    assert seen['moved'] != seen['base']
+    assert seen['verifier_head'] != seen['moved']

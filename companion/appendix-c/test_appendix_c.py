@@ -29,12 +29,12 @@ sources = load('check_sources')
 
 
 class Reply(io.BytesIO):
-    def __init__(self, body=b'contract', code=200, url='https://example.org/final'):
+    def __init__(self, body=b'contract', code=200, url='https://example.org/final', content_type='text/plain'):
         super().__init__(body)
         self.code = code
         self.url = url
         self.headers = Message()
-        self.headers['Content-Type'] = 'text/plain'
+        self.headers['Content-Type'] = content_type
 
     def geturl(self):
         return self.url
@@ -59,7 +59,7 @@ class ProbeTests(unittest.TestCase):
         report = versions.collect(ROOT)
         self.assertTrue(report['ok'], report)
         self.assertEqual(report['project']['name'], 'patchpilot-companion')
-        self.assertEqual(report['lock_packages']['claude-agent-sdk'], [])
+        self.assertEqual(report['lock_packages']['claude-agent-sdk'], ['0.2.163'])
         self.assertTrue(all(report['option_fields'].values()))
         self.assertFalse(report['live_tested'])
 
@@ -103,6 +103,9 @@ class ProbeTests(unittest.TestCase):
         result = sources.capture(self.destination(), [('one', 'https://example.org/start')], opener)
         self.assertTrue(result['ok'])
         row = result['sources'][0]
+        self.assertEqual(row['status'], 200)
+        self.assertTrue(row['usable'])
+        self.assertTrue(row['redirected'])
         self.assertEqual(row['final_url'], 'https://example.org/final')
         self.assertEqual(row['sha256'], hashlib.sha256((self.destination() / row['body_file']).read_bytes()).hexdigest())
         self.assertTrue(row['headers'])
@@ -123,7 +126,50 @@ class ProbeTests(unittest.TestCase):
         result = sources.capture(self.destination(), [('one', 'https://example.org/no')],
                                  Opener(error=urllib.error.URLError('synthetic connection failure')))
         self.assertFalse(result['ok'])
+        self.assertIsNone(result['sources'][0]['status'])
         self.assertIn('connection failure', result['sources'][0]['error'])
+
+    def test_source_signin_redirect_with_200_is_unusable(self):
+        # Synthetic: a release URL redirects to an HTML sign-in page that answers 200.
+        page = (b'<!DOCTYPE html><html><head><title>Sign in to GitHub</title></head><body>'
+                b'<form action="/session"><input type="password" name="password"></form></body></html>')
+        reply = Reply(page, 200, 'https://github.com/login?return_to=%2Freleases', 'text/html; charset=utf-8')
+        url = 'https://github.com/anthropics/claude-code/releases/tag/v2.1.289'
+        result = sources.capture(self.destination(), [('02-cli-baseline', url)], Opener(reply))
+        self.assertFalse(result['ok'])
+        row = result['sources'][0]
+        self.assertEqual(row['status'], 200)
+        self.assertTrue(row['redirected'])
+        self.assertFalse(row['usable'])
+        self.assertIn('sign-in page', row['error'])
+        manifest = json.loads((self.destination() / 'manifest.json').read_text())
+        self.assertEqual(manifest['sources'][0]['status'], 200)
+        self.assertFalse(manifest['sources'][0]['usable'])
+        self.assertEqual((self.destination() / row['body_file']).read_bytes(), page)
+
+    def test_source_signin_title_without_login_path_is_unusable(self):
+        page = b'<html><head><title>Log in</title></head><body>Continue</body></html>'
+        result = sources.capture(self.destination(), [('one', 'https://example.org/docs')],
+                                 Opener(Reply(page, 200, 'https://example.org/docs', 'text/html')))
+        self.assertFalse(result['ok'])
+        self.assertIn('sign-in page', result['sources'][0]['error'])
+
+    def test_source_missing_release_data_is_unusable(self):
+        page = b'<html><head><title>Releases</title></head><body>No matching release</body></html>'
+        url = 'https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.163'
+        result = sources.capture(self.destination(), [('04-sdk-baseline', url)],
+                                 Opener(Reply(page, 200, url, 'text/html')))
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['sources'][0]['status'], 200)
+        self.assertIn('v0.2.163', result['sources'][0]['error'])
+
+    def test_source_release_with_expected_data_is_usable(self):
+        page = b'<html><head><title>Release v0.2.163</title></head><body>v0.2.163 notes</body></html>'
+        url = 'https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.163'
+        result = sources.capture(self.destination(), [('04-sdk-baseline', url)],
+                                 Opener(Reply(page, 200, url, 'text/html')))
+        self.assertTrue(result['ok'], result)
+        self.assertFalse(result['sources'][0]['redirected'])
 
     def test_source_limit_fails(self):
         with patch.object(sources, 'MAX_BYTES', 4):

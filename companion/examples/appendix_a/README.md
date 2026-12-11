@@ -13,18 +13,19 @@ These six YAML pairs are design worksheets, not native Claude configuration or a
 
 Copy [review-template.md](review-template.md) with the worksheets. `review`, `artifact_type`, `design_only`, `synthetic`, and the `inputs` wrapper are design-only. Evidence-bundle fields are also design-only. Context input strings are translated to datetime/enums explicitly; checkpoint strings become UTF-8 bytes. Graph `seconds` maps to the constructor, while `edges` is compared with the existing map. The recovery arguments map directly to the teaching function.
 
-From the companion root, with an environment containing pytest, PyYAML and claude-agent-sdk:
+From the companion root, after `uv sync --frozen --dev --extra sdk`, run the exercise in the locked environment. `claude-agent-sdk` comes from the `sdk` extra pinned in `pyproject.toml` and `uv.lock`. PyYAML is not part of the lock, so the command adds the tested version with `--with`:
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python examples/appendix_a/exercise.py --output /tmp/appendix-a-run
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -O examples/appendix_a/exercise.py --output /tmp/appendix-a-optimized
+RUNS=$(mktemp -d "${TMPDIR:-/tmp}/patchpilot.XXXXXX")
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  uv run --frozen --extra sdk --with pyyaml==6.0.3 \
+  python examples/appendix_a/exercise.py --output "$RUNS/appendix-a"
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  uv run --frozen --extra sdk --with pyyaml==6.0.3 \
+  python -O examples/appendix_a/exercise.py --output "$RUNS/appendix-a-optimized"
 ```
 
-An isolated alternative, used in producer verification, is:
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src uv run --no-project --with pytest --with pyyaml --with claude-agent-sdk python examples/appendix_a/exercise.py --output /tmp/appendix-a-uv-run
-```
+Do not substitute an unpinned `uv run --no-project --with claude-agent-sdk` environment. It can resolve a different SDK version than the one the lockfile records.
 
 Output directories must be new. The SDK dependency supplies local permission-result types; the exercise never constructs a model client. Filesystem mutations and test execution occur in temporary copies. Successful exit means the explicit exercise checks passed. It does not validate arbitrary user-filled worksheets, certify a production deployment, or authenticate an approval.
 

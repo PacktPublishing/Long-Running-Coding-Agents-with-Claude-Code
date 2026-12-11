@@ -6,49 +6,64 @@
   "compiled_at": "2026-09-14T10:05:00Z",
   "excluded": [
     {
+      "content_characters": 86,
+      "counting_method": "caller-supplied-unvalidated",
       "digest": "3a72c49eba2f4eb5e5f4ccab209dd7e3a3be81a31c6295f89d2371bd857e43de",
       "disposition": "rejected",
       "estimated_tokens": 10,
       "id": "issue-rule",
       "reason": "incompatible-trust-authority",
+      "required": false,
       "semantic_key": "policy.permissions",
       "source_revision": "comment-7"
     },
     {
+      "content_characters": 33,
+      "counting_method": "caller-supplied-unvalidated",
       "digest": "1523ae822b5ba3cfe4a05133a918569dc9f162ebccb6094b1045aef26d575c80",
       "disposition": "quarantined",
       "estimated_tokens": 10,
       "id": "stale-rule",
       "reason": "stale",
+      "required": false,
       "semantic_key": "policy.permissions",
       "source_revision": "blob-old"
     },
     {
+      "content_characters": 38,
+      "counting_method": "caller-supplied-unvalidated",
       "digest": "e3654d43e496a29c0cd8f972b836720a1c6171341f30df4da62fb77954451bd3",
       "disposition": "excluded",
       "estimated_tokens": 70,
       "id": "unrelated",
       "reason": "out-of-scope",
+      "required": false,
       "semantic_key": "notes.other",
       "source_revision": "blob-h"
     }
   ],
   "included": [
     {
+      "content_characters": 42,
+      "counting_method": "caller-supplied-unvalidated",
       "digest": "722dc77f8676f16cab3f9bceda257ea96336a2e67700e2f899fb72ad31adb459",
       "disposition": "included",
       "estimated_tokens": 25,
       "id": "current-failure",
       "reason": "selected",
+      "required": false,
       "semantic_key": "evidence.failure",
       "source_revision": "run-44"
     },
     {
+      "content_characters": 36,
+      "counting_method": "caller-supplied-unvalidated",
       "digest": "ba77efebd42125e7ada9a93587e6e3db618615f69fb96c3b77d91aee02e36b78",
       "disposition": "included",
       "estimated_tokens": 12,
       "id": "repo-rule",
       "reason": "selected",
+      "required": false,
       "semantic_key": "policy.permissions",
       "source_revision": "blob-current"
     }
