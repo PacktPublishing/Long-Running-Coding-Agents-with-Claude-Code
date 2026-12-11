@@ -111,7 +111,7 @@ class Controller:
         # Recheck at the handler even if SDK permission rules auto-approved a tool.
         decision = await self.permission(TOOL, args, None)
         if decision.behavior != 'allow':
-            return {'isError': True, 'content': [{'type': 'text', 'text': 'rejected'}]}
+            return {'is_error': True, 'content': [{'type': 'text', 'text': 'rejected'}]}
         self.pending = dict(args)
         self.state.dispatched += 1
         self.state.candidate_sha256 = digest(args['content'].encode())

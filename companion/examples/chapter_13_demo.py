@@ -95,9 +95,14 @@ def run(fault=None):
         reconcile(receipt, base=base, candidate=candidate, tree=tree, now=100)
         if fault == 'owner-moved':
             git(owner, 'commit', '--allow-empty', '-m', 'another owner decision')
+        # Handoff gate: the owner branch ref, not only the checkout HEAD, must still
+        # be the recorded base. A ref that moved during verification is refused.
+        require(git(owner, 'symbolic-ref', 'HEAD') == 'refs/heads/owner', 'owner moved')
+        require(git(owner, 'rev-parse', 'refs/heads/owner') == base, 'owner moved')
         require(git(owner, 'rev-parse', 'HEAD') == base, 'owner moved')
         scope(owner, base, candidate)
         git(owner, 'merge', '--ff-only', candidate)
+        require(git(owner, 'rev-parse', 'refs/heads/owner') == candidate, 'owner moved')
         require(git(owner, 'rev-parse', 'HEAD^{tree}') == tree, 'integrated tree mismatch')
         # Separate invocation on a fresh checkout of the integrated result.
         integrated = top / 'integrated-verifier'

@@ -162,7 +162,7 @@ class RepairGraph:
                     self._fail('implementation guard rejected')
                 else:
                     staged = await c.propose(self.proposal)
-                    if staged.get('isError') or c.pending is None:
+                    if staged.get('is_error') or c.pending is None:
                         self._fail('owned proposal handler rejected')
                     else:
                         resume(c.root, 'chapter16-' + self.run_id, c.before,
