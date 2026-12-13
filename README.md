@@ -2,7 +2,7 @@
 
 Companion code for **Chapters 1 to 17 and Appendices A to C**. This release contains the PatchPilot exercises for every chapter and appendix, with their shared dependencies.
 
-The code in `companion/` is synchronised with the book's chapter text of December 2026. Latest full run, from `companion/` on Linux with CPython 3.12: **816 passed, 4 skipped; 90.77% statement coverage** of the `patchpilot` package. The 4 skipped tests compare the code listings printed in the book with this code. They need the book manuscript, which is not part of this repository, and skip themselves when it is absent.
+The code in `companion/` is synchronised with the book's chapter text of December 2026. Latest full run, from `companion/` on macOS 26.5.2 with CPython 3.12.13: **833 passed, 4 skipped, 0 failed; 90.94% statement coverage** of the `patchpilot` package. The 4 skipped tests compare the code listings printed in the book with this code. They need the book manuscript, which is not part of this repository, and skip themselves when it is absent.
 
 Chapters 8 to 9 review revision: **521 passed; 93.26% package statement coverage**. Run `uv run --frozen python examples/chapter_08_demo.py` and `uv run --frozen python examples/chapter_09_demo.py` from `companion/`. Receipt input bounds and immutable recovery inputs have negative regressions. Same-user report forgery, FIFO blocking, hostile filesystem races and live Claude integration remain outside the verified guarantees.
 
@@ -58,10 +58,9 @@ Requirements: Git, Python **3.11+**, and [uv](https://docs.astral.sh/uv/). Clone
 ```bash
 git clone https://github.com/PacktPublishing/Loop-Engineering-with-Claude-Code.git
 cd Loop-Engineering-with-Claude-Code/companion
-uv sync --frozen --dev
+uv sync --frozen --dev --extra sdk
 RUNS=$(mktemp -d "${TMPDIR:-/tmp}/patchpilot.XXXXXX")
-PYTHONPATH=src uv run --frozen --with pyyaml==6.0.3 \
-  --with claude-agent-sdk==0.2.163 \
+PYTHONPATH=src uv run --frozen --extra sdk --with pyyaml==6.0.3 \
   python -m pytest --cov=patchpilot --cov-fail-under=90 \
   --cov-report=term-missing --cov-report=json:"$RUNS/coverage.json" \
   --junitxml="$RUNS/tests.xml"
@@ -69,7 +68,7 @@ PYTHONPATH=src uv run --frozen --with pyyaml==6.0.3 \
 
 Chapter 5 review revision: validated on macOS, CPython 3.12.13: **265 tests passed; 95.58% statement coverage**. The 90% coverage gate applies only to the included package, not the full book's future code. Other operating systems and Python versions have not been verified for this release.
 
-The full-coverage command adds PyYAML and the Claude SDK to uv's temporary environment; the development group alone does not install them. Use `python -m pytest` so tests run in that environment. The SDK tests use local fixtures and need no model credentials. Initial installation needs network access or a populated uv cache. JUnit and coverage JSON are written to `$RUNS`; the 90% threshold and all tests remain enabled.
+The full-coverage command takes `claude-agent-sdk` from the locked `sdk` extra in `pyproject.toml` and `uv.lock`, and adds PyYAML, which is not in the lock, to uv's temporary environment. The development group alone installs neither. Use `python -m pytest` so tests run in that environment. The SDK tests use local fixtures and need no model credentials. Initial installation needs network access or a populated uv cache. JUnit and coverage JSON are written to `$RUNS`; the 90% threshold and all tests remain enabled.
 
 ## Run the local exercises
 

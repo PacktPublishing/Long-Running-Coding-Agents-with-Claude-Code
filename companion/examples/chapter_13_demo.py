@@ -113,6 +113,7 @@ def run(fault=None):
                 git(integrated, 'add', 'candidate.json')
                 git(integrated, 'commit', '-m', 'clean semantic regression')
         final = verify(integrated)
+        require(git(owner, 'rev-parse', 'refs/heads/owner') == candidate, 'owner moved')
         require(git(integrated, 'rev-parse', 'HEAD') == candidate, 'integrated commit mismatch')
         require(git(integrated, 'rev-parse', 'HEAD^{tree}') == tree, 'integrated tree mismatch')
         require(not git(integrated, 'status', '--porcelain', '--untracked-files=all'), 'dirty verifier after checks')
