@@ -26,8 +26,9 @@ SOURCES = (
     ('12-managed', 'https://platform.claude.com/docs/en/managed-agents/overview'),
     ('13-cli-recheck', 'https://github.com/anthropics/claude-code/releases/tag/v2.1.309'),
     ('14-sdk-recheck', 'https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.173'),
-    ('15-cli-latest', 'https://api.github.com/repos/anthropics/claude-code/releases/latest'),
-    ('16-sdk-latest', 'https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases/latest'),
+    ('15-changelog', 'https://code.claude.com/docs/en/changelog'),
+    ('16-cli-latest', 'https://api.github.com/repos/anthropics/claude-code/releases/latest'),
+    ('17-sdk-latest', 'https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases/latest'),
 )
 MAX_BYTES = 8 * 1024 * 1024
 # Data a usable capture must contain. A page that lacks it is recorded as unusable.
@@ -36,8 +37,9 @@ EXPECTED = {
     '04-sdk-baseline': (b'v0.2.163',),
     '13-cli-recheck': (b'v2.1.309',),
     '14-sdk-recheck': (b'v0.2.173',),
-    '15-cli-latest': (b'"tag_name"',),
-    '16-sdk-latest': (b'"tag_name"',),
+    '15-changelog': (b'2.1.214',),
+    '16-cli-latest': (b'"tag_name"',),
+    '17-sdk-latest': (b'"tag_name"',),
 }
 SIGN_IN_PATH = re.compile(r'/(login|log-in|signin|sign-in|sign_in|session|sessions|sso|oauth|auth)(/|$)', re.I)
 SIGN_IN_TITLE = re.compile(rb'<title[^>]*>[^<]*(sign[ -]?in|log[ -]?in|authenticate)', re.I)
