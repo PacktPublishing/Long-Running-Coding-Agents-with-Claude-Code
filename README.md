@@ -237,9 +237,7 @@ Run expected-failure commands individually if your shell stops on nonzero status
 <details> 
   <summary><h2>Get to know the author</h2></summary>
 
-_Thomas De Vos_ is a software engineer and technical author with extensive experience infinancial services systems, where software changes intersect with operational risk, auditability,regulation, and organizational constraints.</br>
-He writes about enterprise AI, software modernization, and the engineering discipline neededto use powerful tools without surrendering human judgment. He explores how teams makechanges that remain reviewable, reproducible, and safe to operate.</br>
-Outside engineering, Prince inspires his creativity, while kung fu taught him the value ofpurposeful repetition. Training for an Ironman after quitting smoking reinforced his belief inincremental progress. Traveling with his wife, Marilin, broadens his perspective on life..
+_Thomas De Vos_ is a software engineer at heart and now a Principal AI Consultant, advisinglarge enterprises in financial services and in telecommunications, media and technology(TMT) on AI strategy and AI maturity. He is also a technical author and public speaker, andworks with some of the world's largest companies to deliver applications that run inproduction. He works closely with CIOs and other C-suite leaders, and in that work everysoftware change has to answer to operational risk, auditability, regulation and organizationalconstraints. He writes about enterprise AI, software modernization and the engineeringdiscipline needed to use powerful tools without giving up human judgment, focusing onchanges that stay reviewable, reproducible and safe to operate. Outside engineering, Princeinspires his creativity. Kung fu taught him self-discipline and the value of purposefulrepetition, the same habits that make AI engineering reliable. Training for an Ironman afterquitting smoking reinforced his belief in incremental progress. Traveling with his wife, Marilin,broadens his perspective on life.
 
 </details>
 
