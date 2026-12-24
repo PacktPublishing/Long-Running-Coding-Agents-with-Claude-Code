@@ -1,5 +1,117 @@
-# Loop Engineering with Claude Code
+<h1 align="center">
+Long-Running Coding Agents with Claude Code, First Edition</h1>
+<p align="center">This is the code repository for <a href ="https://www.packtpub.com/en-us/product/long-running-coding-agents-with-claude-code-first-edition/9781808817816"> Long-Running Coding Agents with Claude Code, First Edition</a>, published by Packt.
+</p>
 
+<h2 align="center">
+Loop engineering for agents that verify their work, recover from failure and stay within budget
+</h2>
+<p align="center">
+Thomas De Vos</p>
+
+<p align="center">
+   <a href="" alt="Discord" title="Learn more on the Discord server"><img width="32px" src="https://cliply.co/wp-content/uploads/2021/08/372108630_DISCORD_LOGO_400.gif"/></a>
+  &#8287;&#8287;&#8287;&#8287;&#8287;
+  <a href="https://packt.link/free-ebook/9781808817816"><img width="32px" alt="Free PDF" title="Free PDF" src="https://cdn-icons-png.flaticon.com/512/4726/4726010.png"/></a>
+ &#8287;&#8287;&#8287;&#8287;&#8287;
+  <a href="https://packt.link/gbp/9781808817816"><img width="32px" alt="Graphic Bundle" title="Graphic Bundle" src="https://cdn-icons-png.flaticon.com/512/2659/2659360.png"/></a>
+  &#8287;&#8287;&#8287;&#8287;&#8287;
+   <a href="https://www.amazon.com/dp/1808817818/"><img width="32px" alt="Amazon" title="Get your copy" src="https://cdn-icons-png.flaticon.com/512/15466/15466027.png"/></a>
+  &#8287;&#8287;&#8287;&#8287;&#8287;
+</p>
+<details open> 
+  <summary><h2>About the book</summary>
+<a href="https://www.packtpub.com/en-us/product/long-running-coding-agents-with-claude-code-first-edition/9781808817816">
+<img src="https://content.packt.com/B42614/cover_image_small.jpg" alt="Long-Running Coding Agents with Claude Code, First Edition" height="256px" align="right">
+</a>
+
+Persistent AI agents need more than prompts and retries. They need explicit goals, inspectable state, trustworthy context, enforceable policies, independent verification, recovery paths, and clear human ownership. Loop Engineering with Claude Code shows how to design these controls as one coherent operating model.
+
+You will start by defining an eight-field loop contract covering trigger, goal, context, action, verifier, state, policy, and stop condition. Through the cumulative PatchPilot case study, you will turn that contract into goal-based, time-based, and proactive Claude Code loops; add selective context retrieval, durable memory, tools and MCP, reusable skills, hooks, checkpoints, evals, and budget-aware recovery; then introduce specialised agents and programmatic orchestration with the Claude Agent SDK.
+
+The final chapters show how to run loops as operational services, recognise when branching and approvals require an explicit graph, and establish ownership, rollout controls, telemetry, and governance. By the end, you will be able to design agent loops that record inspectable evidence for continuation, stopping, retries, recovery and escalation to a human.
+
+</details>
+<details open> 
+  <summary><h2>Key learnings</summary>
+<ul>
+
+<li>Write an explicit eight-field contract for a Claude Code loop</li>
+
+<li>Compile selective, inspectable context for each agent run</li>
+
+<li>Design durable memory with provenance and poisoning defences</li>
+
+<li>Secure tools, MCP access, permissions, and network boundaries</li>
+
+<li>Build resumable state, checkpoints, and independent verification</li>
+
+<li>Create eval suites and promote improvements without overfitting</li>
+
+<li>Control retries, rollback, escalation, and autonomy budgets</li>
+
+<li>Refactor complex loops into explicit, governable graphs</li>
+
+</ul>
+
+  </details>
+
+<details open> 
+  <summary><h2>Chapters</summary>
+     <img src="https://cliply.co/wp-content/uploads/2020/02/372002150_DOCUMENTS_400px.gif" alt="Long-Running Coding Agents with Claude Code, First Edition" height="556px" align="right">
+<ol>
+
+  <li>The Engineer Moves Outside the Conversation</li>
+
+  <li>Context Is Compiled at Runtime</li>
+
+  <li>Build the Verification Boundary for a Bounded Claude Loop</li>
+
+  <li>Persistent Memory Without a Junk Drawer</li>
+
+  <li>Retrieving the Smallest Useful Context</li>
+
+  <li>Bound Tools, MCP, and the Execution Environment</li>
+
+  <li>Package Skills as Versioned Operating Procedures</li>
+
+  <li>Enforcing Permissions with Hooks and Deterministic Gates</li>
+
+  <li>Managing State, Creating Checkpoints, and Enabling Resumable Work</li>
+
+  <li>Making Verification the Product</li>
+
+  <li>Improving the Next Run with Evaluations and Feedback</li>
+
+  <li>Recovery, budgets, and the economics of autonomy</li>
+
+  <li>Splitting Work Across Specialized Agents and Isolated Worktrees</li>
+
+  <li>Programming the Loop with the Claude Agent SDK</li>
+
+  <li>Running Loops as a Supervised Service</li>
+
+  <li>Recognizing When a Loop Becomes a Graph</li>
+
+  <li>Building the Operating Model for Production Loops</li>
+
+  <li>Appendix A: Loop Contract and Graph Templates</li>
+  
+  <li>Appendix B: PatchPilot Setup and Repository Map</li>
+  
+  <li>Appendix C: Mutable Claude Interfaces</li>
+
+</ol>
+
+</details>
+
+<details open>
+  <summary><h2>How to read this book</summary>
+  Read the book as an engineering conversation. Each chapter takes one part of the loop, such ascontext, memory, permissions, or verification, and builds it into PatchPilot with code you canrun and inspect. Where a design choice depends on your own codebase, compare it with howyour team reviews and tests changes today.</br>
+Claude Code and the Agent SDK change between releases, and many chapters record the dateof their sources. Treat the companion repository on GitHub as the living version of the codeand check it when a command or interface in the printed text no longer matches what youhave installed.</br>
+The patterns are meant to travel. Once you understand why PatchPilot keeps its contract,evidence, and stop rules outside the conversation, you can adapt them to the repositories andreview process you already have.</br>
+    
+## Code overview
 Companion code for **Chapters 1 to 17 and Appendices A to C**. This release contains the PatchPilot exercises for every chapter and appendix, with their shared dependencies.
 
 The code in `companion/` is synchronised with the book's chapter text of December 2026. Latest full run, from `companion/` on macOS 26.5.2 with CPython 3.12.13: **833 passed, 4 skipped, 0 failed; 90.94% statement coverage** of the `patchpilot` package. The 4 skipped tests compare the code listings printed in the book with this code. They need the book manuscript, which is not part of this repository, and skip themselves when it is absent.
@@ -14,26 +126,26 @@ Paths below are relative to `companion/`, matching the book's `cd companion` com
 
 | Chapter | Included exercises and files |
 | --- | --- |
-| 1 — The engineer moves outside the conversation | `examples/pagination-contract.json`, `src/patchpilot/contract.py`, `src/patchpilot/policy.py`, `fixtures/pagination/` and protected tenant-boundary acceptance tests |
-| 2 — Context is compiled at runtime | `src/patchpilot/context.py`, `src/patchpilot/provenance.py`, `fixtures/context/overloaded.json`, `examples/context-manifest.json`, `tests/test_context.py` |
-| 3 — Build the first bounded Claude loop | `src/patchpilot/{cli,circuit,replay,events,verifier,handbook_junit,claude_adapter}.py`, `examples/actions-*.jsonl`, contract/verifier/replay/adapter tests and `tests/test_handbook_listings.py` |
-| 4 — Persistent memory without a junk drawer | `src/patchpilot/memory.py`, `fixtures/memory/hostile-issue-comment.json`, `examples/memory-firewall.json`, `tests/test_memory.py`, `tests/test_memory_schema.py` |
-| 5 — Retrieve the smallest useful context | `src/patchpilot/retrieval.py`, `fixtures/retrieval/`, `examples/chapter_05_demo.py`, `tests/test_retrieval.py`, `tests/test_retrieval_review.py` |
-| 6 — Tool access is a privilege boundary | `src/patchpilot/issue_adapter.py`, `fixtures/tools/`, `examples/chapter_06_demo.py`, `tests/test_issue_adapter.py` |
-| 7 — Skills are versioned operating procedures | `skills/patchpilot-diagnose/`, `skills/patchpilot-verify/`, `examples/chapter_07_demo.py`, `tests/test_skills.py`, `tests/test_ch06_07_review.py` |
-| 8 — Hooks and deterministic gates | `src/patchpilot/{gates,hook_adapter,hook_replay}.py`, `hooks/`, `fixtures/hooks/`, `examples/chapter_08_demo.py`, hook/gate regression tests |
-| 9 — State, checkpoints and resumable work | `src/patchpilot/checkpoint.py`, `examples/chapter_09_demo.py`, checkpoint and Chapter 9 delivery tests |
-| 10 — Verification is the product | `examples/chapter_10_demo.py`, `tests/test_verification_ladder.py`, `tests/test_ch10_11_review.py` |
-| 11 — Evals and feedback | `examples/chapter_11_demo.py`, `tests/test_evaluation_feedback.py`, `tests/test_ch10_11_review.py` |
-| 12 - Recovery, budgets and the economics of autonomy | `examples/chapter_12_demo.py`, `tests/test_recovery_budgets.py`, `tests/test_ch12_13_review.py` |
-| 13 - Specialised agents and isolated work | `examples/chapter_13_demo.py`, `tests/test_isolated_work.py`, `tests/test_ch12_13_review.py` |
-| 14 - Program the loop with the Claude Agent SDK | `src/patchpilot/{sdk_controller,sdk_service}.py`, `tests/test_sdk_controller.py` |
-| 15 - Run loops as an operational service | `src/patchpilot/operational_service.py`, `tests/test_operational_service.py`, `tests/test_operational_corrections.py` |
-| 16 - Know when the loop has become a graph | `src/patchpilot/repair_graph.py`, `tests/test_repair_graph.py` |
-| 17 - Build the production operating model | `examples/chapter17/` (templates, worked examples, `validate.py` and its tests) |
-| Appendix A - Loop contract and graph templates | `examples/appendix_a/` (templates, worksheets, `exercise.py`, `prepare.py`) |
-| Appendix B - Setup and repository map | the whole of `companion/`; see the repository map table in the appendix |
-| Appendix C - Mutable Claude interfaces | `pyproject.toml`, `uv.lock` and the compatibility and source probes in `appendix-c/` |
+| 1 — The Engineer Moves Outside the Conversation | `examples/pagination-contract.json`, `src/patchpilot/contract.py`, `src/patchpilot/policy.py`, `fixtures/pagination/` and protected tenant-boundary acceptance tests |
+| 2 — Context Is Compiled at Runtime | `src/patchpilot/context.py`, `src/patchpilot/provenance.py`, `fixtures/context/overloaded.json`, `examples/context-manifest.json`, `tests/test_context.py` |
+| 3 — Build the Verification Boundary for a Bounded Claude Loop | `src/patchpilot/{cli,circuit,replay,events,verifier,handbook_junit,claude_adapter}.py`, `examples/actions-*.jsonl`, contract/verifier/replay/adapter tests and `tests/test_handbook_listings.py` |
+| 4 — Persistent Memory Without a Junk Drawer | `src/patchpilot/memory.py`, `fixtures/memory/hostile-issue-comment.json`, `examples/memory-firewall.json`, `tests/test_memory.py`, `tests/test_memory_schema.py` |
+| 5 — Retrieving the Smallest Useful Context | `src/patchpilot/retrieval.py`, `fixtures/retrieval/`, `examples/chapter_05_demo.py`, `tests/test_retrieval.py`, `tests/test_retrieval_review.py` |
+| 6 — Bound Tools, MCP, and the Execution Environment | `src/patchpilot/issue_adapter.py`, `fixtures/tools/`, `examples/chapter_06_demo.py`, `tests/test_issue_adapter.py` |
+| 7 — Package Skills as Versioned Operating Procedures | `skills/patchpilot-diagnose/`, `skills/patchpilot-verify/`, `examples/chapter_07_demo.py`, `tests/test_skills.py`, `tests/test_ch06_07_review.py` |
+| 8 — Enforcing Permissions with Hooks and Deterministic Gates | `src/patchpilot/{gates,hook_adapter,hook_replay}.py`, `hooks/`, `fixtures/hooks/`, `examples/chapter_08_demo.py`, hook/gate regression tests |
+| 9 — Managing State, Creating Checkpoints, and Enabling Resumable Work | `src/patchpilot/checkpoint.py`, `examples/chapter_09_demo.py`, checkpoint and Chapter 9 delivery tests |
+| 10 — Making Verification the Product | `examples/chapter_10_demo.py`, `tests/test_verification_ladder.py`, `tests/test_ch10_11_review.py` |
+| 11 — Improving the Next Run with Evaluations and Feedback | `examples/chapter_11_demo.py`, `tests/test_evaluation_feedback.py`, `tests/test_ch10_11_review.py` |
+| 12 - Managing Recovery, Budgets, and the Economics ofAutonomy | `examples/chapter_12_demo.py`, `tests/test_recovery_budgets.py`, `tests/test_ch12_13_review.py` |
+| 13 - Splitting Work Across Specialized Agents and Isolated Worktrees | `examples/chapter_13_demo.py`, `tests/test_isolated_work.py`, `tests/test_ch12_13_review.py` |
+| 14 - Programming the Loop with the Claude Agent SDK | `src/patchpilot/{sdk_controller,sdk_service}.py`, `tests/test_sdk_controller.py` |
+| 15 - Running Loops as a Supervised Service | `src/patchpilot/operational_service.py`, `tests/test_operational_service.py`, `tests/test_operational_corrections.py` |
+| 16 - Recognizing When a Loop Becomes a Graph | `src/patchpilot/repair_graph.py`, `tests/test_repair_graph.py` |
+| 17 - Building the Operating Model for Production Loops | `examples/chapter17/` (templates, worked examples, `validate.py` and its tests) |
+| Appendix A - Loop Contract and Graph Templates | `examples/appendix_a/` (templates, worksheets, `exercise.py`, `prepare.py`) |
+| Appendix B - PatchPilot Setup and Repository Map | the whole of `companion/`; see the repository map table in the appendix |
+| Appendix C - Mutable Claude Interfaces | `pyproject.toml`, `uv.lock` and the compatibility and source probes in `appendix-c/` |
 
 The shared package entry points, lockfile and focused regression tests support these exercises. The Chapter 6 reader is a local POSIX fixture, not an MCP server. Chapter 7 skills run manually; no automatic Claude loading or OS sandbox is claimed.
 
@@ -122,6 +234,25 @@ Run expected-failure commands individually if your shell stops on nonzero status
 - **Context and memory are deterministic fixtures.** The compiler enforces supplied provenance labels, not source authentication. The memory firewall is in-memory admission/routing logic, not durable storage or authenticated approval infrastructure.
 - **The Chapter 3 proposal adapter is fixture-tested only.** `claude_adapter.py` is included because the chapter describes it, but tests substitute a fake CLI transport and then run real local fixture checks. No live Claude repair is claimed. Its optional live API path is explicit opt-in and is not invoked by these commands. The CLI budget flag and an operator acknowledgement are not independent billing containment.
 - **Receipts are integrity records, not a security sandbox.** Commands are shell-free argv arrays but remain executable programs. Inspect contracts before running them. External run directories and adjacent hashes do not prevent same-user tampering; stronger isolation and externally anchored authentication are separate integration work.
+
+</details>
+<details> 
+  <summary><h2>Get to know the author</h2></summary>
+
+_Thomas De Vos_ is a software engineer and technical author with extensive experience infinancial services systems, where software changes intersect with operational risk, auditability,regulation, and organizational constraints.</br>
+He writes about enterprise AI, software modernization, and the engineering discipline neededto use powerful tools without surrendering human judgment. He explores how teams makechanges that remain reviewable, reproducible, and safe to operate.</br>
+Outside engineering, Prince inspires his creativity, while kung fu taught him the value ofpurposeful repetition. Training for an Ironman after quitting smoking reinforced his belief inincremental progress. Traveling with his wife, Marilin, broadens his perspective on life..
+
+</details>
+
+<details> 
+  <summary><h2>Other related books</h2></summary>
+<ul>
+  <li><a href="https://www.packtpub.com/en-us/product/claude-code-for-legacy-modernization-first-edition/9781808814334">Claude Code for Legacy Modernization, First Edition</a></li>
+  <li><a href="https://www.packtpub.com/en-us/product/claude-code-beyond-the-prompt-first-edition/9781807782290">Claude Code Beyond the Prompt, First Edition</a></li>
+ </ul>
+</details>
+
 
 ## License
 
